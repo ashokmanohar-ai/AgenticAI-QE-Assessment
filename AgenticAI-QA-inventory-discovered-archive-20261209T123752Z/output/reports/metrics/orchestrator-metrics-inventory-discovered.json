@@ -1,0 +1,137 @@
+{
+  "agent": "orchestrator",
+  "scenario": "inventory-discovered",
+  "type": "web",
+  "folder": "inventory",
+  "pipelineStartTime": "2026-12-09T10:07:53Z",
+  "pipelineEndTime": "2026-12-09T11:44:12.260Z",
+  "pipelineDurationMs": 5779260,
+  "stageBoundaries": [
+    {
+      "stage": "approval-gate",
+      "status": "completed",
+      "durationMs": null,
+      "result": "Approval valid for 7 scenarios; separate wall-clock boundary was not recorded."
+    },
+    {
+      "stage": "0-enrichment",
+      "status": "completed",
+      "startTime": "2026-12-09T10:08:28Z",
+      "endTime": "2026-12-09T10:10:28Z",
+      "durationMs": 120000,
+      "source": "enrichment-metrics-inventory-discovered.json"
+    },
+    {
+      "stage": "1-pre-incremental-detection",
+      "status": "completed",
+      "startTime": null,
+      "endTime": null,
+      "durationMs": null,
+      "result": "Initial FIRST_RUN; later detector requested EXPLORER_REQUIRED. Command boundary clock was not captured; no elapsed value estimated."
+    },
+    {
+      "stage": "1a-explorer-full",
+      "status": "completed",
+      "startTime": "2026-12-09T10:11:12Z",
+      "endTime": "2026-12-09T10:29:01Z",
+      "durationMs": 1069000,
+      "source": "explorer-metrics-inventory-discovered.json"
+    },
+    {
+      "stage": "1b-builder-initial",
+      "status": "failed",
+      "startTime": "2026-12-09T10:29:43Z",
+      "endTime": "2026-12-09T10:37:16Z",
+      "durationMs": 453000,
+      "reason": "Initial output had 10 locator entries below the fallback floor; later corrected with approved limited remediation."
+    },
+    {
+      "stage": "1-post-initial",
+      "status": "completed",
+      "startTime": null,
+      "endTime": "2026-12-09T10:37:51.920Z",
+      "durationMs": null,
+      "result": "41/41 steps, zero raw selectors; timestamped command start unavailable."
+    },
+    {
+      "stage": "1a-focused-live-fallback-audit",
+      "status": "completed",
+      "startTime": "2026-12-09T11:27:15Z",
+      "endTime": "2026-12-09T11:32:21Z",
+      "durationMs": 306000,
+      "result": "17/17 candidate probes unique and semantically correct; lab stopped; no code edits."
+    },
+    {
+      "stage": "1b-builder-revalidation",
+      "status": "completed",
+      "startTime": "2026-12-09T11:18:49Z",
+      "endTime": "2026-12-09T11:25:34Z",
+      "durationMs": 405000,
+      "result": "32/32 locator entries meet fallback floor; 41/41 step fidelity; TypeScript check passed."
+    },
+    {
+      "stage": "2-executor",
+      "status": "failed",
+      "startTime": "2026-12-09T11:34:38.5791244Z",
+      "endTime": "2026-12-09T11:39:40.3860303Z",
+      "durationMs": 301807,
+      "reason": "Max cycles 2/2 exhausted; final run 5/7 passed, 2 failed on unapproved primary selectors."
+    },
+    {
+      "stage": "3-reviewer",
+      "status": "completed",
+      "startTime": "2026-12-09T11:40:22.757Z",
+      "endTime": "2026-12-09T11:44:12.260Z",
+      "durationMs": 229503,
+      "result": "TESTS FAILING; score 29/40; four SQL assertions unexecuted."
+    },
+    {
+      "stage": "4-healer-and-3b-rereview",
+      "status": "skipped",
+      "startTime": null,
+      "endTime": null,
+      "reason": "Reviewer verdict TESTS FAILING; plan skips Healer. Primary selector edits require explicit human approval."
+    }
+  ],
+  "stagesCompleted": 7,
+  "stagesSkipped": 1,
+  "stagesFailed": 2,
+  "finalVerdict": "TESTS FAILING",
+  "testResults": {
+    "total": 7,
+    "passed": 5,
+    "failed": 2,
+    "fixmeAtExecution": 0,
+    "currentSourceFixmeGuardsAddedAfterRun": 2,
+    "testDurationMs": 72758,
+    "executorCycles": 2,
+    "maxCycles": 2
+  },
+  "sqlEvidence": {
+    "scenarioSqlSteps": 13,
+    "captureQueriesExecuted": 5,
+    "businessAssertionsPassed": 6,
+    "businessAssertionsUnexecuted": 4,
+    "businessAssertionFailures": 0
+  },
+  "review": {
+    "verdict": "TESTS FAILING",
+    "overallScore": 29,
+    "maxScore": 40,
+    "dimension9": 2
+  },
+  "gateResults": {
+    "approval": "PASS: valid for 7 scenarios",
+    "explorer": "PASS: 28 UI steps verified; 13 SQL steps deferred",
+    "focusedFallbackAudit": "PASS: 17/17 probes unique and semantically correct",
+    "builderFidelity": "PASS: 41 scenario steps and 41 test.step blocks",
+    "locatorFallbackFloor": "PASS: 32/32 entries meet two-fallback minimum",
+    "rawSelectorAudit": "PASS: zero raw selectors in spec and page-object bases",
+    "typescript": "PASS: local TypeScript 5.9.3 tsc --noEmit exit 0",
+    "playwrightExecution": "FAIL: 5 passed, 2 failed after 2/2 cycles",
+    "sqlAssertions": "PARTIAL: 6/10 business assertions passed; 4 not reached; none failed",
+    "review": "COMPLETED: TESTS FAILING, 29/40"
+  },
+  "archivePath": "C:\\Users\\Admin\\AppData\\Local\\Temp\\AgenticAI-QA-inventory-pipeline-archive-20261209-100753",
+  "metricsVersion": "1.0.0"
+}

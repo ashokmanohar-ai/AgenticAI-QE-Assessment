@@ -1,0 +1,14 @@
+{
+  "products": {
+    "laptop": { "id": "PRD-001", "name": "Laptop", "seedStock": 10, "unitPricePence": 50000 },
+    "monitor": { "id": "PRD-002", "name": "Monitor", "seedStock": 15, "unitPricePence": 15000 }
+  },
+  "scenarios": {
+    "TC-001": { "searchProductId": "prd-002", "expectedProductId": "PRD-002", "expectedProductName": "Monitor" },
+    "TC-002": { "productId": "PRD-001", "quantity": 3, "expectedTotalPence": 150000 },
+    "TC-003": { "productId": "PRD-001" },
+    "TC-004": { "productId": "PRD-001", "fractionalQuantity": "1.5", "expectedValidation": "Quantity must be a positive integer" },
+    "TC-005": { "protectedPath": "/products" },
+    "TC-007": { "firstProductId": "PRD-001", "firstQuantity": 1, "secondProductId": "PRD-002", "secondQuantity": 2, "secondTotalPence": 30000 }
+  }
+}

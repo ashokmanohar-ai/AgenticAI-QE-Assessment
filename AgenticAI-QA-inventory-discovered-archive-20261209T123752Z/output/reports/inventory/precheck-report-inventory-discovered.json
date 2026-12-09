@@ -1,0 +1,200 @@
+{
+  "version": "1.0",
+  "generatedAt": "2026-12-09T11:40:22.757Z",
+  "scenario": "inventory-discovered",
+  "type": "web",
+  "folder": "inventory",
+  "specFile": "output\\tests\\web\\inventory\\inventory-discovered.spec.ts",
+  "scenarioFile": "scenarios\\web\\inventory\\inventory-discovered.md",
+  "explorerReportFound": true,
+  "manifest": {
+    "locatorFiles": [],
+    "pageFiles": [],
+    "helperFiles": [],
+    "testDataFiles": []
+  },
+  "checksPerformed": [
+    "dim1.fallbackCount",
+    "dim1.rawSelectorsInSpec",
+    "dim1.rawSelectorsInPages",
+    "dim2.waitForTimeoutCalls",
+    "dim2.setTimeoutCalls",
+    "dim2.pacingCommentContext",
+    "dim3.tagsPresent",
+    "dim3.testDescribe",
+    "dim3.lifecycleHooks",
+    "dim3.loadTestDataImport",
+    "dim3.helperImports",
+    "dim3.helperStepsDrift",
+    "dim4.channelChrome",
+    "dim4.timeouts",
+    "dim4.screenshotConfig",
+    "dim4.traceConfig",
+    "dim4.videoConfig",
+    "dim4.baseURL",
+    "dim5.tscErrors",
+    "dim5.typesNode",
+    "dim5.dotenv",
+    "dim7.envExampleExists",
+    "dim7.envInGitignore",
+    "dim7.scenarioEnvPattern",
+    "dim7.suspectedCredentials",
+    "dim8.requestFixture",
+    "dim8.noAxiosFetch",
+    "dim8.statusAssertionCount",
+    "dim9.stepCount",
+    "dim9.keywordCounts",
+    "dim9.lifecycleHooks",
+    "dim9.sharedData",
+    "dim9.apiBehavior",
+    "dim9.testDataDivergence",
+    "dim9.softFailures",
+    "testExecution.executorStatus",
+    "testExecution.passFailCounts",
+    "testExecution.fixCycles"
+  ],
+  "ruleDrift": [],
+  "evidence": {
+    "dim1_locatorQuality": {
+      "locatorFiles": [],
+      "rawSelectorsInSpec": [],
+      "rawSelectorsInPages": []
+    },
+    "dim2_waitStrategy": {
+      "waitForTimeoutCalls": [],
+      "setTimeoutCalls": []
+    },
+    "dim3_testArchitecture": {
+      "testsWithTags": 7,
+      "testsWithoutTags": 0,
+      "hasTestDescribe": true,
+      "hasBeforeEach": true,
+      "hasBeforeAll": false,
+      "hasAfterEach": false,
+      "hasAfterAll": false,
+      "hasLoadTestData": true,
+      "scenarioSharedData": null,
+      "helperFiles": [],
+      "helperStepsDrift": []
+    },
+    "dim4_configuration": {
+      "configExists": true,
+      "channelChrome": false,
+      "channelValue": null,
+      "actionTimeout": "15000",
+      "navigationTimeout": null,
+      "globalTimeout": "60000",
+      "screenshot": "on",
+      "trace": "retain-on-failure",
+      "video": null,
+      "hasBaseURL": false
+    },
+    "dim5_codeQuality": {
+      "tscErrors": 0,
+      "tscOutput": null,
+      "hasTypesNode": true,
+      "hasDotenv": false
+    },
+    "dim7_security": {
+      "envExampleExists": true,
+      "envInGitignore": true,
+      "scenarioUsesEnvPattern": true,
+      "suspectedHardcodedCredentials": []
+    },
+    "dim8_apiTestQuality": {
+      "applicable": false
+    },
+    "dim9_fidelity": {
+      "scenarioSteps": {
+        "total": 42,
+        "sections": {
+          "commonSetup": 1,
+          "main": 41
+        }
+      },
+      "specTestSteps": 41,
+      "keywords": {
+        "VERIFY": {
+          "scenario": 8,
+          "spec_expect": 26
+        },
+        "VERIFY_hard": {
+          "scenario": 8
+        },
+        "VERIFY_SOFT": {
+          "scenario": 0,
+          "spec_expectSoft": 0
+        },
+        "CAPTURE": {
+          "scenario": 4,
+          "spec_note": "Variable assignments — LLM must verify semantics"
+        },
+        "SCREENSHOT": {
+          "scenario": 0,
+          "spec_screenshot": 0,
+          "spec_attach": 0
+        },
+        "REPORT": {
+          "scenario": 0,
+          "spec_annotationsPush": 0
+        },
+        "SAVE": {
+          "scenario": 0,
+          "spec_saveState": 0
+        },
+        "CALCULATE": {
+          "scenario": 0
+        },
+        "USE_HELPER": {
+          "scenario": 0
+        },
+        "API_steps": {
+          "scenario": 0,
+          "spec_requestCalls": 0
+        }
+      },
+      "lifecycleHooks": {
+        "scenario": {
+          "commonSetupOnce": false,
+          "commonSetup": true,
+          "commonTeardown": false,
+          "commonTeardownOnce": false
+        },
+        "spec": {
+          "beforeAll": false,
+          "beforeEach": true,
+          "afterEach": false,
+          "afterAll": false
+        }
+      },
+      "sharedData": null,
+      "apiBehavior": null,
+      "specTestStepsNote": "Includes nested test.step() calls (e.g., multi-assertion VERIFY blocks). Compare with scenarioSteps.total for fidelity — a delta may be expected when steps use nested sub-assertions.",
+      "specHasLoadTestData": true,
+      "testDataDivergence": {
+        "checked": false,
+        "divergences": [],
+        "testDataFiles": [],
+        "scenarioTableRowCount": 0,
+        "note": "Scenario has no ## Test Data table — divergence check not applicable"
+      },
+      "softFailures": {
+        "checked": true,
+        "softFailuresDetected": 0,
+        "details": [],
+        "source": "last-run-parsed.json"
+      }
+    },
+    "dim_testExecution": {
+      "executorReportFound": true,
+      "testsPassed": 5,
+      "testsFailed": 2,
+      "testsTotal": 7,
+      "testFixme": null,
+      "fixCyclesUsed": 2,
+      "fixCyclesMax": 2,
+      "executorStatus": "UNKNOWN",
+      "allTestsPassing": false
+    }
+  }
+}

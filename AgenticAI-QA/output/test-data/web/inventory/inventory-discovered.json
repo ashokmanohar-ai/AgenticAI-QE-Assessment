@@ -1,0 +1,29 @@
+{
+  "TC-001": {
+    "searchProductId": "prd-002",
+    "expectedProductId": "PRD-002",
+    "expectedProductName": "Monitor"
+  },
+  "TC-002": {
+    "productId": "PRD-001",
+    "quantity": 3,
+    "expectedTotalPence": 150000
+  },
+  "TC-003": {
+    "productId": "PRD-001"
+  },
+  "TC-004": {
+    "productId": "PRD-001",
+    "fractionalQuantity": 1.5,
+    "expectedValidationMessage": "Quantity must be a positive integer"
+  },
+  "TC-005": {
+    "productsPath": "/products"
+  },
+  "TC-007": {
+    "firstProductId": "PRD-001",
+    "firstQuantity": 1,
+    "secondProductId": "PRD-002",
+    "secondQuantity": 2
+  }
+}

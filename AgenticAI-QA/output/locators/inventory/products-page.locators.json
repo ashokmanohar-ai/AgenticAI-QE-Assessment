@@ -1,0 +1,39 @@
+{
+  "productSearchInput": {
+    "primary": "role=textbox[name='Search products']",
+    "fallbacks": ["input[placeholder='Name or product ID']", "label=Search products"],
+    "type": "input",
+    "fingerprint": {"tag":"input","id":null,"testId":null,"text":"Name or product ID","cssPath":null}
+  },
+  "searchButton": {
+    "primary": "role=button[name='Search']",
+    "fallbacks": ["text=Search", "button[type='submit']"],
+    "type": "button",
+    "fingerprint": {"tag":"button","id":null,"testId":null,"text":"Search","cssPath":null}
+  },
+  "productsGridRows": {
+    "primary": "table tbody tr",
+    "fallbacks": ["tbody tr", "table tr"],
+    "type": "structural",
+    "multiple": true,
+    "fingerprint": {"tag":"tr","id":null,"testId":null,"text":null,"cssPath":"table tbody tr"}
+  },
+  "createOrderLink": {
+    "primary": "role=link[name='Create order']",
+    "fallbacks": ["nav a[href='/orders/new']", "text=Create order"],
+    "type": "link",
+    "fingerprint": {"tag":"a","id":null,"testId":null,"text":"Create order","cssPath":null}
+  },
+  "newOrderLink": {
+    "primary": "role=link[name='New order']",
+    "fallbacks": ["main a[href='/orders/new']", "text=New order"],
+    "type": "link",
+    "fingerprint": {"tag":"a","id":null,"testId":null,"text":"New order","cssPath":null}
+  },
+  "signOutLink": {
+    "primary": "role=link[name='Sign out']",
+    "fallbacks": ["a[href='/logout']", "text=Sign out"],
+    "type": "link",
+    "fingerprint": {"tag":"a","id":null,"testId":null,"text":"Sign out","cssPath":null}
+  }
+}

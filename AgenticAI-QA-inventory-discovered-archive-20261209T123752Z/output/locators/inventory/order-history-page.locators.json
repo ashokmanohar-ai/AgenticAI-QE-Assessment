@@ -1,0 +1,38 @@
+{
+  "orderHistoryHeading": {
+    "primary": "role=heading[name='Order history']",
+    "fallbacks": ["h1:has-text('Order history')", "text=Order history"],
+    "type": "text",
+    "fingerprint": {"tag": "h1", "id": null, "testId": null, "text": "Order history", "cssPath": null}
+  },
+  "orderHistoryRows": {
+    "primary": "tbody tr",
+    "fallbacks": ["table tbody tr", "main table tbody tr"],
+    "type": "structural",
+    "fingerprint": {"tag": "tr", "id": null, "testId": null, "text": null, "cssPath": null}
+  },
+  "orderHistoryOrderIds": {
+    "primary": "tbody tr td:first-child",
+    "fallbacks": ["table tbody tr td:first-child", "main table tbody tr td:first-child"],
+    "type": "structural",
+    "fingerprint": {"tag": "td", "id": null, "testId": null, "text": null, "cssPath": null}
+  },
+  "orderHistoryProductNames": {
+    "primary": "tbody tr td:nth-child(2)",
+    "fallbacks": ["table tbody tr td:nth-child(2)", "main table tbody tr td:nth-child(2)"],
+    "type": "structural",
+    "fingerprint": {"tag": "td", "id": null, "testId": null, "text": null, "cssPath": null}
+  },
+  "orderHistoryQuantities": {
+    "primary": "tbody tr td:nth-child(4)",
+    "fallbacks": ["table tbody tr td:nth-child(4)", "main table tbody tr td:nth-child(4)"],
+    "type": "structural",
+    "fingerprint": {"tag": "td", "id": null, "testId": null, "text": null, "cssPath": null}
+  },
+  "orderHistoryTotals": {
+    "primary": "tbody tr td:nth-child(5)",
+    "fallbacks": ["table tbody tr td:nth-child(5)", "main table tbody tr td:nth-child(5)"],
+    "type": "structural",
+    "fingerprint": {"tag": "td", "id": null, "testId": null, "text": null, "cssPath": null}
+  }
+}

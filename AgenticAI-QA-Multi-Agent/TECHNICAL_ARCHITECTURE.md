@@ -1,0 +1,11 @@
+# v4.0 Technical architecture
+
+Windows launcher → loopback HTTP server + token-protected API → provider selection → immutable agent plan → human approval → role dispatcher → controlled Playwright / local review → evidence reports.
+
+Provider module `providers/index.cjs`: rule-based, loopback Ollama, or SDK worker. `providers/copilot.cjs`: official Microsoft Copilot SDK v2 contract with authenticated model catalog, role/skill excerpt loading, empty runtime mode, tool allowlist empty, permission rejection, disabled built-in agents, no MCP or attachments. `providers/worker.cjs`: separate bounded child process; 90-second outer request timeout; SDK send timeout 45 seconds. SDK failures return generic messages to avoid leaking credential/provider error content. Runtime/session cleanup requested on normal completion. Cancellation during provider requests may take until request completion or timeout.
+
+Data boundary: typed instruction and static role/skill excerpts are sent only with cloud consent; post-execution advisory receives allowlisted numeric metrics, status/verdic­t enums and aggregate counts. No target URL, page text, cookies, screenshots, logs, selectors, hashes or raw evidence are sent automatically. Typed prompt is user controlled and may still contain sensitive text. The model cannot modify execution configuration; classification only `navigate` or `discover`; any other shape is rejected. All scope and target validation remains deterministic. Separate approval for navigation. Advisory result is text, never code or a tool call; deterministic review is authoritative.
+
+Nine handlers retained; pipeline uses deterministic sequencing and optional Copilot stage commentary. Skill files remain reusable IDE guidance; only mapped excerpts are added to the SDK system message. No arbitrary MCP registration, SDK autonomous subagents, per-agent persistent model profiles, usage metering, executable test generation, live Neo4j import or SQLite writes. Existing v3.0 evidence pipeline is retained. The Windows EXE is a launcher, not a bundled Node runtime.
+
+SDK targeted version: `@microsoft/copilot-sdk@2.0.8-preview.2` based on official release and migration documentation. npm DNS failure prevented dependency download; API integration is source-level and mocked, not a live certification. See README and validation report.

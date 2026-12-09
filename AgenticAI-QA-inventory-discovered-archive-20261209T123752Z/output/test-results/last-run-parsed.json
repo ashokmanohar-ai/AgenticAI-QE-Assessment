@@ -1,0 +1,47 @@
+{
+  "version": "1.0",
+  "runner": "playwright",
+  "parsedAt": "2026-12-09T11:47:40.469Z",
+  "jsonSource": "output\\test-results\\results.json",
+  "summary": {
+    "total": 7,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 2,
+    "flaky": 0,
+    "duration": 26669
+  },
+  "allPassing": true,
+  "categoryDrift": {
+    "status": "FILE_NOT_FOUND",
+    "message": "executor.md not found — category hints may be stale."
+  },
+  "failures": [],
+  "passes": [
+    {
+      "testName": "Find a product by a case-insensitive product ID",
+      "duration": 2371,
+      "stepCount": 4
+    },
+    {
+      "testName": "Reject a fractional order quantity without changing inventory",
+      "duration": 2208,
+      "stepCount": 5
+    },
+    {
+      "testName": "Require authentication before showing the product catalogue",
+      "duration": 1251,
+      "stepCount": 4
+    },
+    {
+      "testName": "End the authenticated session when signing out",
+      "duration": 1660,
+      "stepCount": 4
+    },
+    {
+      "testName": "Show newly created orders first in order history",
+      "duration": 2399,
+      "stepCount": 10
+    }
+  ]
+}

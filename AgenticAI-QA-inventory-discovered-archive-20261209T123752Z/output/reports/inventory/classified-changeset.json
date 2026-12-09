@@ -1,0 +1,383 @@
+{
+  "scenarioFile": "scenarios/web/inventory/inventory-discovered.md",
+  "specFile": "output/tests/web/inventory/inventory-discovered.spec.ts",
+  "pipelineMode": "FIRST_RUN",
+  "sections": [
+    {
+      "name": "commonSetup",
+      "type": "lifecycle",
+      "sectionType": "commonSetup",
+      "specBlock": "beforeEach",
+      "unchanged": [],
+      "modified": [],
+      "added": [
+        {
+          "position": 1,
+          "text": "FIXTURE: Reset the synthetic inventory to its approved seed precondition before each scenario.",
+          "walkMode": "DEEP",
+          "classification": "EXPLORER_REQUIRED"
+        }
+      ],
+      "deleted": [],
+      "sectionWalkMode": "DEEP"
+    },
+    {
+      "name": "steps",
+      "type": "lifecycle",
+      "sectionType": "steps",
+      "specBlock": "test",
+      "unchanged": [],
+      "modified": [],
+      "added": [],
+      "deleted": [],
+      "sectionWalkMode": "DEEP"
+    },
+    {
+      "name": "Scenario: Find a product by a case-insensitive product ID",
+      "type": "scenario",
+      "sectionType": "scenario",
+      "specBlock": "test",
+      "unchanged": [],
+      "modified": [],
+      "added": [
+        {
+          "position": 1,
+          "text": "Sign in as {{ENV.TEST_USERNAME}} using {{ENV.TEST_PASSWORD}}.",
+          "walkMode": "DEEP",
+          "classification": "EXPLORER_REQUIRED"
+        },
+        {
+          "position": 2,
+          "text": "Search the catalogue for product ID \"prd-002\".",
+          "walkMode": "DEEP",
+          "classification": "EXPLORER_REQUIRED"
+        },
+        {
+          "position": 3,
+          "text": "VERIFY: The matching product is \"PRD-002\" named \"Monitor\".",
+          "walkMode": "DEEP",
+          "classification": "EXPLORER_REQUIRED"
+        },
+        {
+          "position": 4,
+          "text": "SQL: Assert that the displayed stock and price match the SQLite product record for \"PRD-002\".",
+          "walkMode": "DEEP",
+          "classification": "EXPLORER_REQUIRED"
+        }
+      ],
+      "deleted": [],
+      "sectionWalkMode": "DEEP"
+    },
+    {
+      "name": "Scenario: Place a three-unit Laptop order and verify its persisted effects",
+      "type": "scenario",
+      "sectionType": "scenario",
+      "specBlock": "test",
+      "unchanged": [],
+      "modified": [],
+      "added": [
+        {
+          "position": 1,
+          "text": "Sign in as {{ENV.TEST_USERNAME}} using {{ENV.TEST_PASSWORD}}.",
+          "walkMode": "DEEP",
+          "classification": "EXPLORER_REQUIRED"
+        },
+        {
+          "position": 2,
+          "text": "SQL: CAPTURE the current SQLite stock for product \"PRD-001\" as {{startingStock}}.",
+          "walkMode": "DEEP",
+          "classification": "EXPLORER_REQUIRED"
+        },
+        {
+          "position": 3,
+          "text": "Place an order for 3 units of \"PRD-001\".",
+          "walkMode": "DEEP",
+          "classification": "EXPLORER_REQUIRED"
+        },
+        {
+          "position": 4,
+          "text": "CAPTURE: The order ID displayed in the confirmation as {{orderId}}.",
+          "walkMode": "DEEP",
+          "classification": "EXPLORER_REQUIRED"
+        },
+        {
+          "position": 5,
+          "text": "VERIFY: The confirmation displays {{orderId}}, quantity 3, total £1,500.00, and the remaining stock.",
+          "walkMode": "DEEP",
+          "classification": "EXPLORER_REQUIRED"
+        },
+        {
+          "position": 6,
+          "text": "SQL: Assert that the order whose ID matches {{orderId}} has product \"PRD-001\", quantity 3, and total 150000 pence.",
+          "walkMode": "DEEP",
+          "classification": "EXPLORER_REQUIRED"
+        },
+        {
+          "position": 7,
+          "text": "SQL: Assert that SQLite stock for \"PRD-001\" is reduced by 3 from {{startingStock}}.",
+          "walkMode": "DEEP",
+          "classification": "EXPLORER_REQUIRED"
+        }
+      ],
+      "deleted": [],
+      "sectionWalkMode": "DEEP"
+    },
+    {
+      "name": "Scenario: Complete an order for all remaining Laptop stock",
+      "type": "scenario",
+      "sectionType": "scenario",
+      "specBlock": "test",
+      "unchanged": [],
+      "modified": [],
+      "added": [
+        {
+          "position": 1,
+          "text": "Sign in as {{ENV.TEST_USERNAME}} using {{ENV.TEST_PASSWORD}}.",
+          "walkMode": "DEEP",
+          "classification": "EXPLORER_REQUIRED"
+        },
+        {
+          "position": 2,
+          "text": "SQL: CAPTURE the current SQLite stock and price for product \"PRD-001\" as {{availableStock}} and {{unitPricePence}}.",
+          "walkMode": "DEEP",
+          "classification": "EXPLORER_REQUIRED"
+        },
+        {
+          "position": 3,
+          "text": "Place an order for exactly {{availableStock}} units of \"PRD-001\".",
+          "walkMode": "DEEP",
+          "classification": "EXPLORER_REQUIRED"
+        },
+        {
+          "position": 4,
+          "text": "CAPTURE: The order ID displayed in the confirmation as {{orderId}}.",
+          "walkMode": "DEEP",
+          "classification": "EXPLORER_REQUIRED"
+        },
+        {
+          "position": 5,
+          "text": "VERIFY: The confirmation displays {{orderId}}, ordered quantity {{availableStock}}, the calculated total ({{availableStock}} multiplied by {{unitPricePence}} pence), and zero remaining stock.",
+          "walkMode": "DEEP",
+          "classification": "EXPLORER_REQUIRED"
+        },
+        {
+          "position": 6,
+          "text": "SQL: Assert that the order whose ID matches {{orderId}} has quantity {{availableStock}} and total {{availableStock}} multiplied by {{unitPricePence}} pence.",
+          "walkMode": "DEEP",
+          "classification": "EXPLORER_REQUIRED"
+        },
+        {
+          "position": 7,
+          "text": "SQL: Assert that SQLite shows zero stock for product \"PRD-001\".",
+          "walkMode": "DEEP",
+          "classification": "EXPLORER_REQUIRED"
+        }
+      ],
+      "deleted": [],
+      "sectionWalkMode": "DEEP"
+    },
+    {
+      "name": "Scenario: Reject a fractional order quantity without changing inventory",
+      "type": "scenario",
+      "sectionType": "scenario",
+      "specBlock": "test",
+      "unchanged": [],
+      "modified": [],
+      "added": [
+        {
+          "position": 1,
+          "text": "Sign in as {{ENV.TEST_USERNAME}} using {{ENV.TEST_PASSWORD}}.",
+          "walkMode": "DEEP",
+          "classification": "EXPLORER_REQUIRED"
+        },
+        {
+          "position": 2,
+          "text": "SQL: CAPTURE the current SQLite stock and order count as {{startingStock}} and {{startingOrderCount}}.",
+          "walkMode": "DEEP",
+          "classification": "EXPLORER_REQUIRED"
+        },
+        {
+          "position": 3,
+          "text": "Try to place an order for 1.5 units of \"PRD-001\".",
+          "walkMode": "DEEP",
+          "classification": "EXPLORER_REQUIRED"
+        },
+        {
+          "position": 4,
+          "text": "VERIFY: The page reports that quantity must be a positive integer.",
+          "walkMode": "DEEP",
+          "classification": "EXPLORER_REQUIRED"
+        },
+        {
+          "position": 5,
+          "text": "SQL: Assert that SQLite shows the same stock and order count captured before the rejected order ({{startingStock}} and {{startingOrderCount}}).",
+          "walkMode": "DEEP",
+          "classification": "EXPLORER_REQUIRED"
+        }
+      ],
+      "deleted": [],
+      "sectionWalkMode": "DEEP"
+    },
+    {
+      "name": "Scenario: Require authentication before showing the product catalogue",
+      "type": "scenario",
+      "sectionType": "scenario",
+      "specBlock": "test",
+      "unchanged": [],
+      "modified": [],
+      "added": [
+        {
+          "position": 1,
+          "text": "PRECONDITION: The user is not signed in.",
+          "walkMode": "DEEP",
+          "classification": "EXPLORER_REQUIRED"
+        },
+        {
+          "position": 2,
+          "text": "Open the Products page.",
+          "walkMode": "DEEP",
+          "classification": "EXPLORER_REQUIRED"
+        },
+        {
+          "position": 3,
+          "text": "VERIFY: The sign-in form is displayed instead of the product catalogue.",
+          "walkMode": "DEEP",
+          "classification": "EXPLORER_REQUIRED"
+        },
+        {
+          "position": 4,
+          "text": "SQL: Assert that SQLite contains no orders created by this visit.",
+          "walkMode": "DEEP",
+          "classification": "EXPLORER_REQUIRED"
+        }
+      ],
+      "deleted": [],
+      "sectionWalkMode": "DEEP"
+    },
+    {
+      "name": "Scenario: End the authenticated session when signing out",
+      "type": "scenario",
+      "sectionType": "scenario",
+      "specBlock": "test",
+      "unchanged": [],
+      "modified": [],
+      "added": [
+        {
+          "position": 1,
+          "text": "Sign in as {{ENV.TEST_USERNAME}} using {{ENV.TEST_PASSWORD}}.",
+          "walkMode": "DEEP",
+          "classification": "EXPLORER_REQUIRED"
+        },
+        {
+          "position": 2,
+          "text": "Sign out.",
+          "walkMode": "DEEP",
+          "classification": "EXPLORER_REQUIRED"
+        },
+        {
+          "position": 3,
+          "text": "VERIFY: The sign-in form is displayed.",
+          "walkMode": "DEEP",
+          "classification": "EXPLORER_REQUIRED"
+        },
+        {
+          "position": 4,
+          "text": "VERIFY: The application session is unauthenticated.",
+          "walkMode": "DEEP",
+          "classification": "EXPLORER_REQUIRED"
+        }
+      ],
+      "deleted": [],
+      "sectionWalkMode": "DEEP"
+    },
+    {
+      "name": "Scenario: Show newly created orders first in order history",
+      "type": "scenario",
+      "sectionType": "scenario",
+      "specBlock": "test",
+      "unchanged": [],
+      "modified": [],
+      "added": [
+        {
+          "position": 1,
+          "text": "Sign in as {{ENV.TEST_USERNAME}} using {{ENV.TEST_PASSWORD}}.",
+          "walkMode": "DEEP",
+          "classification": "EXPLORER_REQUIRED"
+        },
+        {
+          "position": 2,
+          "text": "SQL: CAPTURE the starting SQLite stock for products \"PRD-001\" and \"PRD-002\" as {{startingStock001}} and {{startingStock002}}.",
+          "walkMode": "DEEP",
+          "classification": "EXPLORER_REQUIRED"
+        },
+        {
+          "position": 3,
+          "text": "Place an order for 1 unit of \"PRD-001\".",
+          "walkMode": "DEEP",
+          "classification": "EXPLORER_REQUIRED"
+        },
+        {
+          "position": 4,
+          "text": "CAPTURE: The displayed order ID as {{earlierOrderId}}.",
+          "walkMode": "DEEP",
+          "classification": "EXPLORER_REQUIRED"
+        },
+        {
+          "position": 5,
+          "text": "Place an order for 2 units of \"PRD-002\".",
+          "walkMode": "DEEP",
+          "classification": "EXPLORER_REQUIRED"
+        },
+        {
+          "position": 6,
+          "text": "CAPTURE: The displayed order ID as {{latestOrderId}}.",
+          "walkMode": "DEEP",
+          "classification": "EXPLORER_REQUIRED"
+        },
+        {
+          "position": 7,
+          "text": "Open order history.",
+          "walkMode": "DEEP",
+          "classification": "EXPLORER_REQUIRED"
+        },
+        {
+          "position": 8,
+          "text": "VERIFY: Order history shows the latest order before the earlier order, with their product names, quantities, and totals.",
+          "walkMode": "DEEP",
+          "classification": "EXPLORER_REQUIRED"
+        },
+        {
+          "position": 9,
+          "text": "SQL: Assert that SQLite contains both orders using {{latestOrderId}} and {{earlierOrderId}} from the interface.",
+          "walkMode": "DEEP",
+          "classification": "EXPLORER_REQUIRED"
+        },
+        {
+          "position": 10,
+          "text": "SQL: Assert that SQLite stock for each product is reduced by its ordered quantity (1 for \"PRD-001\" and 2 for \"PRD-002\") from {{startingStock001}} and {{startingStock002}}.",
+          "walkMode": "DEEP",
+          "classification": "EXPLORER_REQUIRED"
+        }
+      ],
+      "deleted": [],
+      "sectionWalkMode": "DEEP"
+    }
+  ],
+  "affectedScenarios": [
+    "Scenario: Find a product by a case-insensitive product ID",
+    "Scenario: Place a three-unit Laptop order and verify its persisted effects",
+    "Scenario: Complete an order for all remaining Laptop stock",
+    "Scenario: Reject a fractional order quantity without changing inventory",
+    "Scenario: Require authentication before showing the product catalogue",
+    "Scenario: End the authenticated session when signing out",
+    "Scenario: Show newly created orders first in order history"
+  ],
+  "totalSteps": {
+    "unchanged": 0,
+    "modified": 0,
+    "added": 42,
+    "deleted": 0
+  },
+  "summary": "FIRST_RUN: All 42 steps are new (no existing spec)",
+  "timestamp": "2026-12-09T10:10:47.534Z"
+}

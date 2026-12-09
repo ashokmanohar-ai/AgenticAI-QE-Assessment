@@ -1,0 +1,214 @@
+
+> agenticai-qa-multi-agent@4.1.0 check
+> node --test verification/*.test.cjs
+
+TAP version 13
+# Subtest: catalog contains nine distinct mapped roles; skills and agent definition files exist
+ok 1 - catalog contains nine distinct mapped roles; skills and agent definition files exist
+  ---
+  duration_ms: 1.671647
+  type: 'test'
+  ...
+# Subtest: immutable plan requires both approvals, and is consumed once; Explorer actually delegates to browser engine
+ok 2 - immutable plan requires both approvals, and is consumed once; Explorer actually delegates to browser engine
+  ---
+  duration_ms: 10.2119
+  type: 'test'
+  ...
+# Subtest: Pipeline orchestrator sequences Setup, Explorer and independent Reviewer
+ok 3 - Pipeline orchestrator sequences Setup, Explorer and independent Reviewer
+  ---
+  duration_ms: 5.04807
+  type: 'test'
+  ...
+# Subtest: Reviewer checks saved evidence and detects modified graph; no business correctness claim
+ok 4 - Reviewer checks saved evidence and detects modified graph; no business correctness claim
+  ---
+  duration_ms: 3.443913
+  type: 'test'
+  ...
+# Subtest: Reviewer reports partial coverage when links remain unvisited
+ok 5 - Reviewer reports partial coverage when links remain unvisited
+  ---
+  duration_ms: 1.535786
+  type: 'test'
+  ...
+# Subtest: Authoring, enrichment and builder create advisory output without test files; Executor blocked
+ok 6 - Authoring, enrichment and builder create advisory output without test files; Executor blocked
+  ---
+  duration_ms: 4.263436
+  type: 'test'
+  ...
+# Subtest: Local LLM advisory uses loopback endpoint, aggregate data only, validated output
+ok 7 - Local LLM advisory uses loopback endpoint, aggregate data only, validated output
+  ---
+  duration_ms: 1.094131
+  type: 'test'
+  ...
+# Subtest: Agent HTTP interface lists roles, rejects unapproved execution, persists readiness report
+ok 8 - Agent HTTP interface lists roles, rejects unapproved execution, persists readiness report
+  ---
+  duration_ms: 467.429437
+  type: 'test'
+  ...
+# [Copilot SDK] Creating client...
+# [Copilot SDK] Base directory: <local-copilot-home>
+# [Copilot SDK] Starting client...
+# [Copilot SDK] Client started successfully.
+# [Copilot SDK] Checking authentication...
+# [Copilot SDK] Authentication successful.
+# [Copilot SDK] Retrieving available models...
+# [Copilot SDK] 1 models available.
+# [Copilot SDK] Client stopped.
+# [Copilot SDK] Creating client...
+# [Copilot SDK] Base directory: <local-copilot-home>
+# [Copilot SDK] Starting client...
+# [Copilot SDK] Client started successfully.
+# [Copilot SDK] Retrieving available models...
+# [Copilot SDK] 1 models available.
+# [Copilot SDK] Selected model: A
+# [Copilot SDK] Loaded agent guidance and 4 skill definitions.
+# [Copilot SDK] Creating agent session...
+# [Copilot SDK] Agent session created.
+# [Copilot SDK] Sending agent instruction (attempt 1/2)...
+# [Copilot SDK] Model response received.
+# [Copilot SDK] Response type: string | characters: 19
+# [Copilot SDK] JSON response validated successfully.
+# [Copilot SDK] Agent session disconnected.
+# [Copilot SDK] Client stopped.
+# [Copilot SDK] Creating client...
+# [Copilot SDK] Base directory: <local-copilot-home>
+# [Copilot SDK] Starting client...
+# [Copilot SDK] Client started successfully.
+# [Copilot SDK] Retrieving available models...
+# [Copilot SDK] 1 models available.
+# [Copilot SDK] Client operation failed.
+# Error name: Error
+# Error code: UNKNOWN
+# Error message: Selected Copilot model is not available: not-available
+# Stack trace: Error: Selected Copilot model is not available: not-available
+#     at <validation-workspace>/AgenticAI-QA-Multi-Agent/providers/copilot.cjs:397:19
+#     at async withClient (<validation-workspace>/AgenticAI-QA-Multi-Agent/providers/copilot.cjs:100:16)
+#     at async waitForActual (node:assert:566:5)
+#     at async Function.rejects (node:assert:687:25)
+#     at async TestContext.<anonymous> (<validation-workspace>/AgenticAI-QA-Multi-Agent/verification/copilot.test.cjs:5:1295)
+#     at async Test.run (node:internal/test_runner/test:1054:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+# [Copilot SDK] Client stopped.
+# Subtest: cloud consent and selected model required; no silent fallback
+ok 9 - cloud consent and selected model required; no silent fallback
+  ---
+  duration_ms: 1.14741
+  type: 'test'
+  ...
+# Subtest: SDK adapter lists authenticated eligible models, denies all tools, disconnects
+ok 10 - SDK adapter lists authenticated eligible models, denies all tools, disconnects
+  ---
+  duration_ms: 5.652825
+  type: 'test'
+  ...
+# Subtest: Copilot classification permits only enumerated discovery modes
+ok 11 - Copilot classification permits only enumerated discovery modes
+  ---
+  duration_ms: 0.318792
+  type: 'test'
+  ...
+# Subtest: aggregate evidence excludes URLs, raw data, logs and arbitrary fields
+ok 12 - aggregate evidence excludes URLs, raw data, logs and arbitrary fields
+  ---
+  duration_ms: 0.537276
+  type: 'test'
+  ...
+# Subtest: Copilot plan integrates with immutable approved execution and records model
+ok 13 - Copilot plan integrates with immutable approved execution and records model
+  ---
+  duration_ms: 7.096635
+  type: 'test'
+  ...
+# Subtest: failed Copilot request blocks planning without silently switching provider
+ok 14 - failed Copilot request blocks planning without silently switching provider
+  ---
+  duration_ms: 0.423067
+  type: 'test'
+  ...
+# Subtest: dashboard summary strips source data and validates totals
+ok 15 - dashboard summary strips source data and validates totals
+  ---
+  duration_ms: 1.901607
+  type: 'test'
+  ...
+# Subtest: target and explicit authorisation validation
+ok 16 - target and explicit authorisation validation
+  ---
+  duration_ms: 3.719511
+  type: 'test'
+  ...
+# Subtest: link selection rejects external, action, query, download and new-window links
+ok 17 - link selection rejects external, action, query, download and new-window links
+  ---
+  duration_ms: 0.856739
+  type: 'test'
+  ...
+# Subtest: automated network guard rejects external and non-read methods
+ok 18 - automated network guard rejects external and non-read methods
+  ---
+  duration_ms: 0.282028
+  type: 'test'
+  ...
+# Subtest: rule planner distinguishes landing and bounded discovery and rejects unsupported work
+ok 19 - rule planner distinguishes landing and bounded discovery and rejects unsupported work
+  ---
+  duration_ms: 0.99845
+  type: 'test'
+  ...
+# Subtest: graph and report preserve observed provenance, escape unsafe markup, and omit unvisited graph nodes
+ok 20 - graph and report preserve observed provenance, escape unsafe markup, and omit unvisited graph nodes
+  ---
+  duration_ms: 2.232417
+  type: 'test'
+  ...
+# Subtest: orchestrator with mock browser observes bounded links and writes evidence
+ok 21 - orchestrator with mock browser observes bounded links and writes evidence
+  ---
+  duration_ms: 5.131513
+  type: 'test'
+  ...
+# Subtest: landing navigation stops at one page even when more links exist
+ok 22 - landing navigation stops at one page even when more links exist
+  ---
+  duration_ms: 1.657506
+  type: 'test'
+  ...
+# Subtest: navigation failure is Blocked, not a successful test result
+ok 23 - navigation failure is Blocked, not a successful test result
+  ---
+  duration_ms: 1.343901
+  type: 'test'
+  ...
+# Subtest: manual login waits for human continuation and then inspects landing
+ok 24 - manual login waits for human continuation and then inspects landing
+  ---
+  duration_ms: 10.580055
+  type: 'test'
+  ...
+# Subtest: cancellation and concurrent-run exclusion
+ok 25 - cancellation and concurrent-run exclusion
+  ---
+  duration_ms: 1.969408
+  type: 'test'
+  ...
+# Subtest: local HTTP interface requires session token and serves GUI/plan
+ok 26 - local HTTP interface requires session token and serves GUI/plan
+  ---
+  duration_ms: 400.084152
+  type: 'test'
+  ...
+1..26
+# tests 26
+# suites 0
+# pass 26
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1110.416912

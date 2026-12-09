@@ -1,0 +1,8 @@
+{
+  "modality": "web",
+  "language": "typescript",
+  "appContext": {"web": "", "api": "", "mobile": {"android": "", "ios": ""}},
+  "discovery": {"mode": "browser", "policy": "config/discovery-policy.json", "output": "output/discovery-runs"},
+  "paths": {"scenarios": "scenarios", "generatedTests": "tests/generated", "output": "output"},
+  "database": {"provider": null, "readOnly": true}
+}

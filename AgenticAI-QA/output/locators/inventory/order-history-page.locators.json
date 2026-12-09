@@ -1,0 +1,9 @@
+{
+  "orderHistoryRows": {
+    "primary": "table tbody tr",
+    "fallbacks": ["tbody tr", "table tr"],
+    "type": "structural",
+    "multiple": true,
+    "fingerprint": {"tag":"tr","id":null,"testId":null,"text":null,"cssPath":"table > tbody > tr"}
+  }
+}

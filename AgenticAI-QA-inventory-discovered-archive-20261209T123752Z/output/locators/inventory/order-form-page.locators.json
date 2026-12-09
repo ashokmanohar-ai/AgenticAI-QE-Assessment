@@ -1,0 +1,38 @@
+{
+  "orderProductSelect": {
+    "primary": "role=combobox[name='Product']",
+    "fallbacks": ["label=Product", "select"],
+    "type": "select",
+    "fingerprint": {"tag": "select", "id": null, "testId": null, "text": "Product", "cssPath": null}
+  },
+  "orderQuantityInput": {
+    "primary": "role=spinbutton[name='Quantity']",
+    "fallbacks": ["input[type='number']", "label=Quantity"],
+    "type": "input",
+    "fingerprint": {"tag": "input", "id": null, "testId": null, "text": "Quantity", "cssPath": null}
+  },
+  "placeOrderButton": {
+    "primary": "role=button[name='Place order']",
+    "fallbacks": ["button:has-text('Place order')", "button[type='submit']"],
+    "type": "button",
+    "fingerprint": {"tag": "button", "id": null, "testId": null, "text": "Place order", "cssPath": null}
+  },
+  "availableStockDisplay": {
+    "primary": "role=definition[name='10']",
+    "fallbacks": ["dt:has-text('Available stock') + dd", "aside dl dd:nth-of-type(2)", "aside dl > dt:nth-of-type(2) + dd"],
+    "type": "text",
+    "fingerprint": {"tag": "dd", "id": null, "testId": null, "text": "10", "cssPath": null}
+  },
+  "unitPriceDisplay": {
+    "primary": "role=definition[name='£500.00']",
+    "fallbacks": ["dt:has-text('Unit price') + dd", "aside dl dd:nth-of-type(3)", "aside dl > dt:nth-of-type(3) + dd"],
+    "type": "text",
+    "fingerprint": {"tag": "dd", "id": null, "testId": null, "text": "£500.00", "cssPath": null}
+  },
+  "quantityValidationAlert": {
+    "primary": "role=alert",
+    "fallbacks": ["form [role='alert']", "main [role='alert']", "form p[role='alert']"],
+    "type": "text",
+    "fingerprint": {"tag": null, "id": null, "testId": null, "text": "Quantity must be a positive integer", "cssPath": null}
+  }
+}

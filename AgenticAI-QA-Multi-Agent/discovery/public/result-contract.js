@@ -1,0 +1,8 @@
+(function(root){'use strict';
+const MAX=1000000;
+function duration(v){if(typeof v!=='number'||!Number.isFinite(v)||v<0||v>86400000)throw Error('Invalid duration');return Math.round(v);}
+function count(v){if(!Number.isInteger(v)||v<0||v>MAX)throw Error('Invalid result count');return v;}
+function normalize(x){if(!x||x.schema!=='agenticai.uat-result/v1'||typeof x.id!=='string'||!/^[0-9TZ.-]+-[a-f0-9]{8}$/.test(x.id)||typeof x.started!=='string'||!Number.isFinite(Date.parse(x.started))||!['all','authentication','catalogue','orders','negative','smoke','custom'].includes(x.suite)||!['Passed','Failed','Incomplete','Blocked','Interrupted'].includes(x.status))throw Error('Choose a final UAT result summary exported from the UAT console.');const selected=count(x.selected);if(selected<1||selected>8)throw Error('Invalid selection count');let summary=null;if(x.summary){const {passed,failed,skipped,flaky,total,durationMs}=x.summary;summary={passed:count(passed),failed:count(failed),skipped:count(skipped),flaky:count(flaky),total:count(total),durationMs:duration(durationMs??0)};if(summary.passed+summary.failed+summary.skipped+summary.flaky!==summary.total)throw Error('Inconsistent result totals');}if(x.status==='Passed'&&(!summary||summary.passed!==selected||summary.total!==selected))throw Error('Inconsistent passed result');return {schema:x.schema,id:x.id,started:x.started,suite:x.suite,status:x.status,selected,summary};}
+function fromRun(r){return normalize({schema:'agenticai.uat-result/v1',id:r.id,started:r.started,suite:r.suite,status:r.status,selected:r.ids.length,summary:r.summary});}
+const api={normalize,fromRun};if(typeof module!=='undefined')module.exports=api;else root.UATResultContract=api;
+})(typeof globalThis==='object'?globalThis:this);

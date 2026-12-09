@@ -1,0 +1,896 @@
+{
+  "config": {
+    "configFile": "C:\\Users\\Admin\\Downloads\\Datamatics_AgenticAI_QA_RC\\AgenticAI-QA\\output\\playwright.config.ts",
+    "rootDir": "C:/Users/Admin/Downloads/Datamatics_AgenticAI_QA_RC/AgenticAI-QA/output/tests",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Admin/Downloads/Datamatics_AgenticAI_QA_RC/AgenticAI-QA/output/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chrome",
+        "name": "chrome",
+        "testDir": "C:/Users/Admin/Downloads/Datamatics_AgenticAI_QA_RC/AgenticAI-QA/output/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results/results.json"
+        }
+      ],
+      [
+        "junit",
+        {
+          "outputFile": "test-results/junit.xml"
+        }
+      ],
+      [
+        "html",
+        {
+          "open": "never",
+          "outputFolder": "playwright-report"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.60.0",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run start",
+      "cwd": "C:\\Users\\Admin\\Downloads\\Datamatics_AgenticAI_QA_RC\\AgenticAI-QA\\applications\\react-inventory-lab",
+      "url": "http://127.0.0.1:3000/health",
+      "timeout": 180000,
+      "reuseExistingServer": true,
+      "env": {
+        "DB_PATH": "C:\\Users\\Admin\\Downloads\\Datamatics_AgenticAI_QA_RC\\AgenticAI-QA\\applications\\react-inventory-lab\\data\\inventory.db",
+        "APP_BASE_URL": "http://127.0.0.1:3000"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "web\\inventory\\inventory-discovered.spec.ts",
+      "file": "web/inventory/inventory-discovered.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Inventory Discovered",
+          "file": "web/inventory/inventory-discovered.spec.ts",
+          "line": 78,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Find a product by a case-insensitive product ID",
+              "ok": true,
+              "tags": [
+                "TC-001",
+                "web",
+                "regression",
+                "P1",
+                "inventory"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "source-trace-id",
+                      "description": "TC-001"
+                    },
+                    {
+                      "type": "graph-scope",
+                      "description": "inventory-assessment:b8edbcbccf069b2d2ff6e2b78901ce5055d6c8f79efb9ec2c3a7c8fd535f6ad0:60b227c976839ec8490f702f79234da342c0c3149b4a819d546460b96912d28f"
+                    },
+                    {
+                      "type": "graph-revision",
+                      "description": "b8edbcbccf069b2d2ff6e2b78901ce5055d6c8f79efb9ec2c3a7c8fd535f6ad0"
+                    },
+                    {
+                      "type": "graph-fact-ids",
+                      "description": "products-page, api-products, business-product-search, products-table, inventory-seed-fixture"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2371,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[2026-12-09T11:47:19.168Z] Step 1 — Sign in with the configured inventory account\n"
+                        },
+                        {
+                          "text": "[2026-12-09T11:47:19.805Z] Step 2 — Search the catalogue for product ID prd-002\n"
+                        },
+                        {
+                          "text": "[2026-12-09T11:47:20.059Z] Step 3 — VERIFY: The matching product is PRD-002 named Monitor\n"
+                        },
+                        {
+                          "text": "[2026-12-09T11:47:20.124Z] Step 4 — SQL: Assert displayed stock and price match the SQLite product record\n"
+                        }
+                      ],
+                      "stderr": [
+                        {
+                          "text": "(node:38860) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+                        }
+                      ],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Step 1 — Sign in with the configured inventory account",
+                          "duration": 636
+                        },
+                        {
+                          "title": "Step 2 — Search the catalogue for product ID prd-002",
+                          "duration": 254
+                        },
+                        {
+                          "title": "Step 3 — VERIFY: The matching product is PRD-002 named Monitor",
+                          "duration": 64
+                        },
+                        {
+                          "title": "Step 4 — SQL: Assert displayed stock and price match the SQLite product record",
+                          "duration": 118
+                        }
+                      ],
+                      "startTime": "2026-12-09T11:47:17.688Z",
+                      "annotations": [
+                        {
+                          "type": "source-trace-id",
+                          "description": "TC-001"
+                        },
+                        {
+                          "type": "graph-scope",
+                          "description": "inventory-assessment:b8edbcbccf069b2d2ff6e2b78901ce5055d6c8f79efb9ec2c3a7c8fd535f6ad0:60b227c976839ec8490f702f79234da342c0c3149b4a819d546460b96912d28f"
+                        },
+                        {
+                          "type": "graph-revision",
+                          "description": "b8edbcbccf069b2d2ff6e2b78901ce5055d6c8f79efb9ec2c3a7c8fd535f6ad0"
+                        },
+                        {
+                          "type": "graph-fact-ids",
+                          "description": "products-page, api-products, business-product-search, products-table, inventory-seed-fixture"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "SQL — TC-001 — displayed product is backed by the SQLite record",
+                          "contentType": "application/json",
+                          "body": "ewogICJzcWwiOiAiU0VMRUNUIGlkLCBuYW1lLCBzdG9jaywgcHJpY2VfcGVuY2UgRlJPTSBwcm9kdWN0cyBXSEVSRSBpZCA9ID8iLAogICJwYXJhbXMiOiBbCiAgICAiUFJELTAwMiIKICBdLAogICJleHBlY3RlZCI6IFsKICAgIHsKICAgICAgImlkIjogIlBSRC0wMDIiLAogICAgICAibmFtZSI6ICJNb25pdG9yIiwKICAgICAgInN0b2NrIjogMTUsCiAgICAgICJwcmljZV9wZW5jZSI6IDE1MDAwCiAgICB9CiAgXSwKICAiYWN0dWFsIjogWwogICAgewogICAgICAiaWQiOiAiUFJELTAwMiIsCiAgICAgICJuYW1lIjogIk1vbml0b3IiLAogICAgICAic3RvY2siOiAxNSwKICAgICAgInByaWNlX3BlbmNlIjogMTUwMDAKICAgIH0KICBdLAogICJwYXNzZWQiOiB0cnVlCn0="
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\Admin\\Downloads\\Datamatics_AgenticAI_QA_RC\\AgenticAI-QA\\output\\test-results\\web-inventory-inventory-di-b924b-case-insensitive-product-ID-chrome\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4008d41bd10d5bac5526-45b8518bd45e935eee70",
+              "file": "web/inventory/inventory-discovered.spec.ts",
+              "line": 81,
+              "column": 7
+            },
+            {
+              "title": "Place a three-unit Laptop order and verify its persisted effects",
+              "ok": true,
+              "tags": [
+                "TC-002",
+                "web",
+                "regression",
+                "P1",
+                "inventory"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "fixme",
+                      "description": "UNFIXABLE: Failed after 2 executor cycles — approved locator fallbacks are not consumed by the current LocatorLoader; see executor report",
+                      "location": {
+                        "file": "C:\\Users\\Admin\\Downloads\\Datamatics_AgenticAI_QA_RC\\AgenticAI-QA\\output\\tests\\web\\inventory\\inventory-discovered.spec.ts",
+                        "line": 122,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 718,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:47:20.623Z",
+                      "annotations": [
+                        {
+                          "type": "fixme",
+                          "description": "UNFIXABLE: Failed after 2 executor cycles — approved locator fallbacks are not consumed by the current LocatorLoader; see executor report",
+                          "location": {
+                            "file": "C:\\Users\\Admin\\Downloads\\Datamatics_AgenticAI_QA_RC\\AgenticAI-QA\\output\\tests\\web\\inventory\\inventory-discovered.spec.ts",
+                            "line": 122,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\Admin\\Downloads\\Datamatics_AgenticAI_QA_RC\\AgenticAI-QA\\output\\test-results\\web-inventory-inventory-di-127b6-erify-its-persisted-effects-chrome\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "4008d41bd10d5bac5526-afd6101e958a2843af0e",
+              "file": "web/inventory/inventory-discovered.spec.ts",
+              "line": 121,
+              "column": 7
+            },
+            {
+              "title": "Complete an order for all remaining Laptop stock",
+              "ok": true,
+              "tags": [
+                "TC-003",
+                "web",
+                "regression",
+                "P1",
+                "inventory"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "fixme",
+                      "description": "UNFIXABLE: Failed after 2 executor cycles — approved locator fallbacks are not consumed by the current LocatorLoader; see executor report",
+                      "location": {
+                        "file": "C:\\Users\\Admin\\Downloads\\Datamatics_AgenticAI_QA_RC\\AgenticAI-QA\\output\\tests\\web\\inventory\\inventory-discovered.spec.ts",
+                        "line": 190,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 742,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:47:21.389Z",
+                      "annotations": [
+                        {
+                          "type": "fixme",
+                          "description": "UNFIXABLE: Failed after 2 executor cycles — approved locator fallbacks are not consumed by the current LocatorLoader; see executor report",
+                          "location": {
+                            "file": "C:\\Users\\Admin\\Downloads\\Datamatics_AgenticAI_QA_RC\\AgenticAI-QA\\output\\tests\\web\\inventory\\inventory-discovered.spec.ts",
+                            "line": 190,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\Admin\\Downloads\\Datamatics_AgenticAI_QA_RC\\AgenticAI-QA\\output\\test-results\\web-inventory-inventory-di-a3051--all-remaining-Laptop-stock-chrome\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "4008d41bd10d5bac5526-12aeb368c78abc45ead9",
+              "file": "web/inventory/inventory-discovered.spec.ts",
+              "line": 189,
+              "column": 7
+            },
+            {
+              "title": "Reject a fractional order quantity without changing inventory",
+              "ok": true,
+              "tags": [
+                "TC-004",
+                "web",
+                "regression",
+                "P1",
+                "inventory"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "source-trace-id",
+                      "description": "TC-004"
+                    },
+                    {
+                      "type": "graph-scope",
+                      "description": "inventory-assessment:b8edbcbccf069b2d2ff6e2b78901ce5055d6c8f79efb9ec2c3a7c8fd535f6ad0:60b227c976839ec8490f702f79234da342c0c3149b4a819d546460b96912d28f"
+                    },
+                    {
+                      "type": "graph-revision",
+                      "description": "b8edbcbccf069b2d2ff6e2b78901ce5055d6c8f79efb9ec2c3a7c8fd535f6ad0"
+                    },
+                    {
+                      "type": "graph-fact-ids",
+                      "description": "create-order-page, api-orders-post, validation-order-quantity, business-atomic-order, products-table, orders-table"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2208,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[2026-12-09T11:47:22.682Z] Step 1 — Sign in with the configured inventory account\n"
+                        },
+                        {
+                          "text": "[2026-12-09T11:47:23.240Z] Step 2 — SQL: CAPTURE stock and order count before the rejected order\n"
+                        },
+                        {
+                          "text": "[2026-12-09T11:47:23.284Z] Step 3 — Try to place an order for 1.5 units of PRD-001\n"
+                        },
+                        {
+                          "text": "[2026-12-09T11:47:23.827Z] Step 4 — VERIFY: Quantity must be a positive integer\n"
+                        },
+                        {
+                          "text": "[2026-12-09T11:47:23.868Z] Step 5 — SQL: Assert stock and order count are unchanged after rejection\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Step 1 — Sign in with the configured inventory account",
+                          "duration": 558
+                        },
+                        {
+                          "title": "Step 2 — SQL: CAPTURE stock and order count before the rejected order",
+                          "duration": 38
+                        },
+                        {
+                          "title": "Step 3 — Try to place an order for 1.5 units of PRD-001",
+                          "duration": 542
+                        },
+                        {
+                          "title": "Step 4 — VERIFY: Quantity must be a positive integer",
+                          "duration": 40
+                        },
+                        {
+                          "title": "Step 5 — SQL: Assert stock and order count are unchanged after rejection",
+                          "duration": 15
+                        }
+                      ],
+                      "startTime": "2026-12-09T11:47:22.172Z",
+                      "annotations": [
+                        {
+                          "type": "source-trace-id",
+                          "description": "TC-004"
+                        },
+                        {
+                          "type": "graph-scope",
+                          "description": "inventory-assessment:b8edbcbccf069b2d2ff6e2b78901ce5055d6c8f79efb9ec2c3a7c8fd535f6ad0:60b227c976839ec8490f702f79234da342c0c3149b4a819d546460b96912d28f"
+                        },
+                        {
+                          "type": "graph-revision",
+                          "description": "b8edbcbccf069b2d2ff6e2b78901ce5055d6c8f79efb9ec2c3a7c8fd535f6ad0"
+                        },
+                        {
+                          "type": "graph-fact-ids",
+                          "description": "create-order-page, api-orders-post, validation-order-quantity, business-atomic-order, products-table, orders-table"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "TC-004 — SQL capture — starting stock for PRD-001",
+                          "contentType": "application/json",
+                          "body": "ewogICJ0cmFjZUlkIjogIlRDLTAwNCIsCiAgImdyYXBoU2NvcGUiOiAiaW52ZW50b3J5LWFzc2Vzc21lbnQ6YjhlZGJjYmNjZjA2OWIyZDJmZjZlMmI3ODkwMWNlNTA1NWQ2YzhmNzllZmI5ZWMyYzNhN2M4ZmQ1MzVmNmFkMDo2MGIyMjdjOTc2ODM5ZWM4NDkwZjcwMmY3OTIzNGRhMzQyYzBjMzE0OWI0YTgxOWQ1NDY0NjBiOTY5MTJkMjhmIiwKICAic3FsIjogIlNFTEVDVCBzdG9jayBGUk9NIHByb2R1Y3RzIFdIRVJFIGlkID0gPyIsCiAgInBhcmFtcyI6IFsKICAgICJQUkQtMDAxIgogIF0sCiAgImV4cGVjdGVkIjogIm9uZSBzdG9jayByb3cgZm9yIFBSRC0wMDEiLAogICJhY3R1YWwiOiBbCiAgICB7CiAgICAgICJzdG9jayI6IDEwCiAgICB9CiAgXQp9"
+                        },
+                        {
+                          "name": "TC-004 — SQL capture — starting order count",
+                          "contentType": "application/json",
+                          "body": "ewogICJ0cmFjZUlkIjogIlRDLTAwNCIsCiAgImdyYXBoU2NvcGUiOiAiaW52ZW50b3J5LWFzc2Vzc21lbnQ6YjhlZGJjYmNjZjA2OWIyZDJmZjZlMmI3ODkwMWNlNTA1NWQ2YzhmNzllZmI5ZWMyYzNhN2M4ZmQ1MzVmNmFkMDo2MGIyMjdjOTc2ODM5ZWM4NDkwZjcwMmY3OTIzNGRhMzQyYzBjMzE0OWI0YTgxOWQ1NDY0NjBiOTY5MTJkMjhmIiwKICAic3FsIjogIlNFTEVDVCBDT1VOVCgqKSBBUyBvcmRlcl9jb3VudCBGUk9NIG9yZGVycyIsCiAgInBhcmFtcyI6IFtdLAogICJleHBlY3RlZCI6ICJvbmUgcm93IGNvbnRhaW5pbmcgdGhlIGN1cnJlbnQgb3JkZXIgY291bnQiLAogICJhY3R1YWwiOiBbCiAgICB7CiAgICAgICJvcmRlcl9jb3VudCI6IDAKICAgIH0KICBdCn0="
+                        },
+                        {
+                          "name": "SQL — TC-004 — fractional order left stock unchanged",
+                          "contentType": "application/json",
+                          "body": "ewogICJzcWwiOiAiU0VMRUNUIHN0b2NrIEZST00gcHJvZHVjdHMgV0hFUkUgaWQgPSA/IiwKICAicGFyYW1zIjogWwogICAgIlBSRC0wMDEiCiAgXSwKICAiZXhwZWN0ZWQiOiBbCiAgICB7CiAgICAgICJzdG9jayI6IDEwCiAgICB9CiAgXSwKICAiYWN0dWFsIjogWwogICAgewogICAgICAic3RvY2siOiAxMAogICAgfQogIF0sCiAgInBhc3NlZCI6IHRydWUKfQ=="
+                        },
+                        {
+                          "name": "SQL — TC-004 — fractional order created no order row",
+                          "contentType": "application/json",
+                          "body": "ewogICJzcWwiOiAiU0VMRUNUIENPVU5UKCopIEFTIG9yZGVyX2NvdW50IEZST00gb3JkZXJzIiwKICAicGFyYW1zIjogW10sCiAgImV4cGVjdGVkIjogWwogICAgewogICAgICAib3JkZXJfY291bnQiOiAwCiAgICB9CiAgXSwKICAiYWN0dWFsIjogWwogICAgewogICAgICAib3JkZXJfY291bnQiOiAwCiAgICB9CiAgXSwKICAicGFzc2VkIjogdHJ1ZQp9"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\Admin\\Downloads\\Datamatics_AgenticAI_QA_RC\\AgenticAI-QA\\output\\test-results\\web-inventory-inventory-di-bf7ff--without-changing-inventory-chrome\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4008d41bd10d5bac5526-23cb8e3e90483af8cb65",
+              "file": "web/inventory/inventory-discovered.spec.ts",
+              "line": 256,
+              "column": 7
+            },
+            {
+              "title": "Require authentication before showing the product catalogue",
+              "ok": true,
+              "tags": [
+                "TC-005",
+                "web",
+                "regression",
+                "P1",
+                "inventory"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "source-trace-id",
+                      "description": "TC-005"
+                    },
+                    {
+                      "type": "graph-scope",
+                      "description": "inventory-assessment:b8edbcbccf069b2d2ff6e2b78901ce5055d6c8f79efb9ec2c3a7c8fd535f6ad0:60b227c976839ec8490f702f79234da342c0c3149b4a819d546460b96912d28f"
+                    },
+                    {
+                      "type": "graph-revision",
+                      "description": "b8edbcbccf069b2d2ff6e2b78901ce5055d6c8f79efb9ec2c3a7c8fd535f6ad0"
+                    },
+                    {
+                      "type": "graph-fact-ids",
+                      "description": "products-page, api-session, business-auth-required, authentication-flow, products-table, orders-table"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1251,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[2026-12-09T11:47:24.921Z] Step 1 — PRECONDITION: The user is not signed in\n"
+                        },
+                        {
+                          "text": "[2026-12-09T11:47:25.153Z] Step 2 — Open the Products page\n"
+                        },
+                        {
+                          "text": "[2026-12-09T11:47:25.226Z] Step 3 — VERIFY: Sign-in form is displayed instead of the product catalogue\n"
+                        },
+                        {
+                          "text": "[2026-12-09T11:47:25.314Z] Step 4 — SQL: Assert this visit created no orders\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Step 1 — PRECONDITION: The user is not signed in",
+                          "duration": 231
+                        },
+                        {
+                          "title": "Step 2 — Open the Products page",
+                          "duration": 72
+                        },
+                        {
+                          "title": "Step 3 — VERIFY: Sign-in form is displayed instead of the product catalogue",
+                          "duration": 87
+                        },
+                        {
+                          "title": "Step 4 — SQL: Assert this visit created no orders",
+                          "duration": 5
+                        }
+                      ],
+                      "startTime": "2026-12-09T11:47:24.423Z",
+                      "annotations": [
+                        {
+                          "type": "source-trace-id",
+                          "description": "TC-005"
+                        },
+                        {
+                          "type": "graph-scope",
+                          "description": "inventory-assessment:b8edbcbccf069b2d2ff6e2b78901ce5055d6c8f79efb9ec2c3a7c8fd535f6ad0:60b227c976839ec8490f702f79234da342c0c3149b4a819d546460b96912d28f"
+                        },
+                        {
+                          "type": "graph-revision",
+                          "description": "b8edbcbccf069b2d2ff6e2b78901ce5055d6c8f79efb9ec2c3a7c8fd535f6ad0"
+                        },
+                        {
+                          "type": "graph-fact-ids",
+                          "description": "products-page, api-session, business-auth-required, authentication-flow, products-table, orders-table"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "SQL — TC-005 — unauthenticated visit created no orders",
+                          "contentType": "application/json",
+                          "body": "ewogICJzcWwiOiAiU0VMRUNUIENPVU5UKCopIEFTIG9yZGVyX2NvdW50IEZST00gb3JkZXJzIiwKICAicGFyYW1zIjogW10sCiAgImV4cGVjdGVkIjogWwogICAgewogICAgICAib3JkZXJfY291bnQiOiAwCiAgICB9CiAgXSwKICAiYWN0dWFsIjogWwogICAgewogICAgICAib3JkZXJfY291bnQiOiAwCiAgICB9CiAgXSwKICAicGFzc2VkIjogdHJ1ZQp9"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\Admin\\Downloads\\Datamatics_AgenticAI_QA_RC\\AgenticAI-QA\\output\\test-results\\web-inventory-inventory-di-c5da6-owing-the-product-catalogue-chrome\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4008d41bd10d5bac5526-b8641b437f8036d5c67d",
+              "file": "web/inventory/inventory-discovered.spec.ts",
+              "line": 298,
+              "column": 7
+            },
+            {
+              "title": "End the authenticated session when signing out",
+              "ok": true,
+              "tags": [
+                "TC-006",
+                "web",
+                "regression",
+                "P1",
+                "inventory"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "source-trace-id",
+                      "description": "TC-006"
+                    },
+                    {
+                      "type": "graph-scope",
+                      "description": "inventory-assessment:b8edbcbccf069b2d2ff6e2b78901ce5055d6c8f79efb9ec2c3a7c8fd535f6ad0:60b227c976839ec8490f702f79234da342c0c3149b4a819d546460b96912d28f"
+                    },
+                    {
+                      "type": "graph-revision",
+                      "description": "b8edbcbccf069b2d2ff6e2b78901ce5055d6c8f79efb9ec2c3a7c8fd535f6ad0"
+                    },
+                    {
+                      "type": "graph-fact-ids",
+                      "description": "authentication-flow, api-logout, api-session, business-session-lifetime"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1660,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[2026-12-09T11:47:26.260Z] Step 1 — Sign in with the configured inventory account\n"
+                        },
+                        {
+                          "text": "[2026-12-09T11:47:26.745Z] Step 2 — Sign out\n"
+                        },
+                        {
+                          "text": "[2026-12-09T11:47:26.966Z] Step 3 — VERIFY: The sign-in form is displayed\n"
+                        },
+                        {
+                          "text": "[2026-12-09T11:47:27.031Z] Step 4 — VERIFY: The application session is unauthenticated\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Step 1 — Sign in with the configured inventory account",
+                          "duration": 484
+                        },
+                        {
+                          "title": "Step 2 — Sign out",
+                          "duration": 219
+                        },
+                        {
+                          "title": "Step 3 — VERIFY: The sign-in form is displayed",
+                          "duration": 64
+                        },
+                        {
+                          "title": "Step 4 — VERIFY: The application session is unauthenticated",
+                          "duration": 26
+                        }
+                      ],
+                      "startTime": "2026-12-09T11:47:25.709Z",
+                      "annotations": [
+                        {
+                          "type": "source-trace-id",
+                          "description": "TC-006"
+                        },
+                        {
+                          "type": "graph-scope",
+                          "description": "inventory-assessment:b8edbcbccf069b2d2ff6e2b78901ce5055d6c8f79efb9ec2c3a7c8fd535f6ad0:60b227c976839ec8490f702f79234da342c0c3149b4a819d546460b96912d28f"
+                        },
+                        {
+                          "type": "graph-revision",
+                          "description": "b8edbcbccf069b2d2ff6e2b78901ce5055d6c8f79efb9ec2c3a7c8fd535f6ad0"
+                        },
+                        {
+                          "type": "graph-fact-ids",
+                          "description": "authentication-flow, api-logout, api-session, business-session-lifetime"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\Admin\\Downloads\\Datamatics_AgenticAI_QA_RC\\AgenticAI-QA\\output\\test-results\\web-inventory-inventory-di-09ec6-ed-session-when-signing-out-chrome\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4008d41bd10d5bac5526-9e35374bad8b6011ee4a",
+              "file": "web/inventory/inventory-discovered.spec.ts",
+              "line": 325,
+              "column": 7
+            },
+            {
+              "title": "Show newly created orders first in order history",
+              "ok": true,
+              "tags": [
+                "TC-007",
+                "web",
+                "regression",
+                "P1",
+                "inventory"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "source-trace-id",
+                      "description": "TC-007"
+                    },
+                    {
+                      "type": "graph-scope",
+                      "description": "inventory-assessment:b8edbcbccf069b2d2ff6e2b78901ce5055d6c8f79efb9ec2c3a7c8fd535f6ad0:60b227c976839ec8490f702f79234da342c0c3149b4a819d546460b96912d28f"
+                    },
+                    {
+                      "type": "graph-revision",
+                      "description": "b8edbcbccf069b2d2ff6e2b78901ce5055d6c8f79efb9ec2c3a7c8fd535f6ad0"
+                    },
+                    {
+                      "type": "graph-fact-ids",
+                      "description": "order-history-page, order-history-flow, api-orders-get, api-orders-post, business-history-join, business-order-total, business-atomic-order, products-table, orders-table"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2399,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[2026-12-09T11:47:27.928Z] Step 1 — Sign in with the configured inventory account\n"
+                        },
+                        {
+                          "text": "[2026-12-09T11:47:28.374Z] Step 2 — SQL: CAPTURE starting stock for PRD-001 and PRD-002\n"
+                        },
+                        {
+                          "text": "[2026-12-09T11:47:28.391Z] Step 3 — Place an order for 1 unit of PRD-001\n"
+                        },
+                        {
+                          "text": "[2026-12-09T11:47:28.889Z] Step 4 — CAPTURE the displayed earlier order ID\n"
+                        },
+                        {
+                          "text": "[2026-12-09T11:47:28.917Z] Step 5 — Place an order for 2 units of PRD-002\n"
+                        },
+                        {
+                          "text": "[2026-12-09T11:47:29.267Z] Step 6 — CAPTURE the displayed latest order ID\n"
+                        },
+                        {
+                          "text": "[2026-12-09T11:47:29.292Z] Step 7 — Open order history\n"
+                        },
+                        {
+                          "text": "[2026-12-09T11:47:29.392Z] Step 8 — VERIFY: Latest order is first, before the earlier order, with correct products, quantities, and totals\n"
+                        },
+                        {
+                          "text": "[2026-12-09T11:47:29.531Z] Step 9 — SQL: Assert both orders using the IDs shown in the interface\n"
+                        },
+                        {
+                          "text": "[2026-12-09T11:47:29.538Z] Step 10 — SQL: Assert stock fell by the ordered quantity for both products\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Step 1 — Sign in with the configured inventory account",
+                          "duration": 444
+                        },
+                        {
+                          "title": "Step 2 — SQL: CAPTURE starting stock for PRD-001 and PRD-002",
+                          "duration": 17
+                        },
+                        {
+                          "title": "Step 3 — Place an order for 1 unit of PRD-001",
+                          "duration": 497
+                        },
+                        {
+                          "title": "Step 4 — CAPTURE the displayed earlier order ID",
+                          "duration": 27
+                        },
+                        {
+                          "title": "Step 5 — Place an order for 2 units of PRD-002",
+                          "duration": 349
+                        },
+                        {
+                          "title": "Step 6 — CAPTURE the displayed latest order ID",
+                          "duration": 24
+                        },
+                        {
+                          "title": "Step 7 — Open order history",
+                          "duration": 98
+                        },
+                        {
+                          "title": "Step 8 — VERIFY: Latest order is first, before the earlier order, with correct products, quantities, and totals",
+                          "duration": 139
+                        },
+                        {
+                          "title": "Step 9 — SQL: Assert both orders using the IDs shown in the interface",
+                          "duration": 6
+                        },
+                        {
+                          "title": "Step 10 — SQL: Assert stock fell by the ordered quantity for both products",
+                          "duration": 6
+                        }
+                      ],
+                      "startTime": "2026-12-09T11:47:27.405Z",
+                      "annotations": [
+                        {
+                          "type": "source-trace-id",
+                          "description": "TC-007"
+                        },
+                        {
+                          "type": "graph-scope",
+                          "description": "inventory-assessment:b8edbcbccf069b2d2ff6e2b78901ce5055d6c8f79efb9ec2c3a7c8fd535f6ad0:60b227c976839ec8490f702f79234da342c0c3149b4a819d546460b96912d28f"
+                        },
+                        {
+                          "type": "graph-revision",
+                          "description": "b8edbcbccf069b2d2ff6e2b78901ce5055d6c8f79efb9ec2c3a7c8fd535f6ad0"
+                        },
+                        {
+                          "type": "graph-fact-ids",
+                          "description": "order-history-page, order-history-flow, api-orders-get, api-orders-post, business-history-join, business-order-total, business-atomic-order, products-table, orders-table"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "TC-007 — SQL capture — starting stock for both ordered products",
+                          "contentType": "application/json",
+                          "body": "ewogICJ0cmFjZUlkIjogIlRDLTAwNyIsCiAgImdyYXBoU2NvcGUiOiAiaW52ZW50b3J5LWFzc2Vzc21lbnQ6YjhlZGJjYmNjZjA2OWIyZDJmZjZlMmI3ODkwMWNlNTA1NWQ2YzhmNzllZmI5ZWMyYzNhN2M4ZmQ1MzVmNmFkMDo2MGIyMjdjOTc2ODM5ZWM4NDkwZjcwMmY3OTIzNGRhMzQyYzBjMzE0OWI0YTgxOWQ1NDY0NjBiOTY5MTJkMjhmIiwKICAic3FsIjogIlNFTEVDVCBpZCwgc3RvY2sgRlJPTSBwcm9kdWN0cyBXSEVSRSBpZCBJTiAoPywgPykgT1JERVIgQlkgaWQiLAogICJwYXJhbXMiOiBbCiAgICAiUFJELTAwMSIsCiAgICAiUFJELTAwMiIKICBdLAogICJleHBlY3RlZCI6ICJ0d28gcHJvZHVjdCByb3dzIG9yZGVyZWQgYnkgcHJvZHVjdCBJRCIsCiAgImFjdHVhbCI6IFsKICAgIHsKICAgICAgImlkIjogIlBSRC0wMDEiLAogICAgICAic3RvY2siOiAxMAogICAgfSwKICAgIHsKICAgICAgImlkIjogIlBSRC0wMDIiLAogICAgICAic3RvY2siOiAxNQogICAgfQogIF0KfQ=="
+                        },
+                        {
+                          "name": "SQL — TC-007 — both order rows correlated to UI-captured order IDs",
+                          "contentType": "application/json",
+                          "body": "ewogICJzcWwiOiAiU0VMRUNUIGlkLCBwcm9kdWN0X2lkLCBxdWFudGl0eSwgdG90YWxfcGVuY2UgRlJPTSBvcmRlcnMgV0hFUkUgaWQgSU4gKD8sID8pIE9SREVSIEJZIGlkIERFU0MiLAogICJwYXJhbXMiOiBbCiAgICAyLAogICAgMQogIF0sCiAgImV4cGVjdGVkIjogWwogICAgewogICAgICAiaWQiOiAyLAogICAgICAicHJvZHVjdF9pZCI6ICJQUkQtMDAyIiwKICAgICAgInF1YW50aXR5IjogMiwKICAgICAgInRvdGFsX3BlbmNlIjogMzAwMDAKICAgIH0sCiAgICB7CiAgICAgICJpZCI6IDEsCiAgICAgICJwcm9kdWN0X2lkIjogIlBSRC0wMDEiLAogICAgICAicXVhbnRpdHkiOiAxLAogICAgICAidG90YWxfcGVuY2UiOiA1MDAwMAogICAgfQogIF0sCiAgImFjdHVhbCI6IFsKICAgIHsKICAgICAgImlkIjogMiwKICAgICAgInByb2R1Y3RfaWQiOiAiUFJELTAwMiIsCiAgICAgICJxdWFudGl0eSI6IDIsCiAgICAgICJ0b3RhbF9wZW5jZSI6IDMwMDAwCiAgICB9LAogICAgewogICAgICAiaWQiOiAxLAogICAgICAicHJvZHVjdF9pZCI6ICJQUkQtMDAxIiwKICAgICAgInF1YW50aXR5IjogMSwKICAgICAgInRvdGFsX3BlbmNlIjogNTAwMDAKICAgIH0KICBdLAogICJwYXNzZWQiOiB0cnVlCn0="
+                        },
+                        {
+                          "name": "SQL — TC-007 — product stock deltas from captured starting stocks",
+                          "contentType": "application/json",
+                          "body": "ewogICJzcWwiOiAiU0VMRUNUIGlkLCBzdG9jayBGUk9NIHByb2R1Y3RzIFdIRVJFIGlkIElOICg/LCA/KSBPUkRFUiBCWSBpZCIsCiAgInBhcmFtcyI6IFsKICAgICJQUkQtMDAxIiwKICAgICJQUkQtMDAyIgogIF0sCiAgImV4cGVjdGVkIjogWwogICAgewogICAgICAiaWQiOiAiUFJELTAwMSIsCiAgICAgICJzdG9jayI6IDkKICAgIH0sCiAgICB7CiAgICAgICJpZCI6ICJQUkQtMDAyIiwKICAgICAgInN0b2NrIjogMTMKICAgIH0KICBdLAogICJhY3R1YWwiOiBbCiAgICB7CiAgICAgICJpZCI6ICJQUkQtMDAxIiwKICAgICAgInN0b2NrIjogOQogICAgfSwKICAgIHsKICAgICAgImlkIjogIlBSRC0wMDIiLAogICAgICAic3RvY2siOiAxMwogICAgfQogIF0sCiAgInBhc3NlZCI6IHRydWUKfQ=="
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\Admin\\Downloads\\Datamatics_AgenticAI_QA_RC\\AgenticAI-QA\\output\\test-results\\web-inventory-inventory-di-6a783-ders-first-in-order-history-chrome\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4008d41bd10d5bac5526-c79f743a0ea44f84c670",
+              "file": "web/inventory/inventory-discovered.spec.ts",
+              "line": 352,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-09T11:47:04.023Z",
+    "duration": 26669.225,
+    "expected": 5,
+    "skipped": 2,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

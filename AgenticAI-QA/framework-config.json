@@ -1,0 +1,81 @@
+{
+  "$comment": "qe-automation \u2014 user-configurable settings. Agents read these keys instead of hardcoded values.",
+  "modality": "web",
+  "language": "typescript",
+  "paths": {
+    "scenarios": "scenarios",
+    "output": "output",
+    "testData": "output/test-data",
+    "scripts": "scripts"
+  },
+  "exploration": {
+    "maxAttemptsPerStep": 2,
+    "snapshotTimeoutMs": 5000,
+    "interactionTimeoutMs": 15000,
+    "headed": true,
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    }
+  },
+  "executor": {
+    "maxCycles": 2,
+    "preFlightEnabled": true,
+    "healProbeHeaded": false
+  },
+  "timeouts": {
+    "testTimeoutMs": 60000,
+    "actionTimeoutMs": 15000,
+    "navigationTimeoutMs": 30000,
+    "networkIdleTimeoutMs": 15000
+  },
+  "enrichedScenario": {
+    "filenameSuffix": ".enriched",
+    "createOnExploration": true,
+    "neverModifyExisting": true
+  },
+  "bugDetection": {
+    "uncertainVerdictEnabled": true,
+    "flagDisabledElements": true,
+    "flagEmptyValues": true
+  },
+  "builder": {
+    "incrementalUpdate": true,
+    "preserveHealedCode": true,
+    "preservePacingComments": true
+  },
+  "chunking": {
+    "maxStepsPerChunk": 45,
+    "alwaysChunk": false
+  },
+  "appContext": {
+    "web": "http://127.0.0.1:3000",
+    "api": "",
+    "mobile": {
+      "android": "",
+      "ios": ""
+    }
+  },
+  "review": {
+    "minScore": 80
+  },
+  "observability": {
+    "trackTokens": true,
+    "trackContextWindow": true,
+    "trackDuration": true,
+    "metricsVersion": "2.1.0"
+  },
+  "discovery": {
+    "mode": "repository",
+    "repositoryPath": "applications/react-inventory-lab",
+    "maxTestCases": 10,
+    "minTestCases": 5,
+    "provider": "neo4j"
+  },
+  "database": {
+    "provider": "sqlite",
+    "path": "applications/react-inventory-lab/data/inventory.db",
+    "readOnly": true,
+    "workers": 1
+  }
+}

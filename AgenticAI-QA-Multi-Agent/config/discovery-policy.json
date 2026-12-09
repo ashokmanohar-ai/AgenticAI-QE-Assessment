@@ -1,0 +1,16 @@
+{
+  "version": "2.0.0",
+  "target": "user-supplied HTTP(S) origin only",
+  "defaultMode": "navigate",
+  "defaultMaxPages": 10,
+  "maximumPages": 30,
+  "maximumDepth": 3,
+  "overallDeadlineMinutes": 12,
+  "automaticActions": ["explicit target navigation", "eligible same-origin anchor navigation", "structural DOM inspection"],
+  "excludedActions": ["automatic button clicks", "form submission", "business transactions", "database access", "test generation", "automatic repair"],
+  "manualLogin": "Normal browser traffic until user continues; authorised credentials and test environment required",
+  "screenshots": "Off by default; opt-in; may contain sensitive visible data",
+  "network": "Best-effort same-origin GET/HEAD/OPTIONS routing during automated stage; not a security sandbox. GET may have side effects. Use enterprise network restrictions for hard isolation.",
+  "ai": "Rule-based default; optional local Ollama receives instruction only; no DOM or credentials",
+  "graph": "Offline evidence-backed JSON and Cypher export; no automatic database connection"
+}

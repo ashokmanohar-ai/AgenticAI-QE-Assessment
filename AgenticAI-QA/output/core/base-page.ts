@@ -1,0 +1,2 @@
+import type {Page} from '@playwright/test';import {LocatorLoader} from './locator-loader';
+export class BasePage{protected loc:LocatorLoader;constructor(protected page:Page,locatorFile:string){this.loc=new LocatorLoader(locatorFile,page);}async navigate(url:string){await this.page.goto(url);}async goto(url:string){await this.navigate(url);}async waitForReady(key:string,timeout=15000){await this.page.locator(this.loc.get(key)).waitFor({state:'visible',timeout});}}

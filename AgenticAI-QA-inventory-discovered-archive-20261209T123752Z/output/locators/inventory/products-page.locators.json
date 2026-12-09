@@ -1,0 +1,32 @@
+{
+  "productSearchInput": {
+    "primary": "role=textbox[name='Search products']",
+    "fallbacks": ["input[placeholder='Name or product ID']", "text=Search products"],
+    "type": "input",
+    "fingerprint": {"tag": "input", "id": null, "testId": null, "text": "Search products", "cssPath": null}
+  },
+  "productSearchButton": {
+    "primary": "role=button[name='Search']",
+    "fallbacks": ["button:has-text('Search')", "text=Search"],
+    "type": "button",
+    "fingerprint": {"tag": "button", "id": null, "testId": null, "text": "Search", "cssPath": null}
+  },
+  "productResultsRows": {
+    "primary": "tbody tr",
+    "fallbacks": ["table tbody tr", "main table tbody tr"],
+    "type": "structural",
+    "fingerprint": {"tag": "tr", "id": null, "testId": null, "text": null, "cssPath": null}
+  },
+  "newOrderLink": {
+    "primary": "role=link[name='New order']",
+    "fallbacks": ["a[href='/orders/new']", "text=New order"],
+    "type": "link",
+    "fingerprint": {"tag": "a", "id": null, "testId": null, "text": "New order", "cssPath": null}
+  },
+  "signOutLink": {
+    "primary": "role=link[name='Sign out']",
+    "fallbacks": ["a[href='/logout']", "text=Sign out"],
+    "type": "link",
+    "fingerprint": {"tag": "a", "id": null, "testId": null, "text": "Sign out", "cssPath": null}
+  }
+}

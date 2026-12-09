@@ -1,0 +1,18 @@
+{
+  "$comment": "OPTIONAL external MCP servers for the BDD Scenario Author — the Jira/ADO requirement source + Figma design validation. These are NOT auto-installed by `npm run setup` (unlike Playwright): they are external, credentialed cloud/desktop services you configure once, the same way you did in v2. Merge only the server(s) you need into your IDE's MCP config — Claude Code `.mcp.json` / Cursor `.cursor/mcp.json` / Windsurf / kiro use the `mcpServers` key shown here; VS Code (Copilot) `.vscode/mcp.json` uses `servers` (rename the top key); Codex uses `[mcp_servers.<name>]` in `~/.codex/config.toml`. The server KEY name MUST match the agent's declared MCP token: `atlassian-mcp-server` (Jira), `ado-mcp-server` (Azure DevOps), `figma-mcp-server` (Figma). The command/args/env below are common starting points — REPLACE them with your actual server + credentials (verify against the official server's current docs). Within AgentHub you can instead run `agent-hub mcp` to configure these. NOTE: if you already have these MCP servers configured at the IDE/global level (as in v2), the agent will use those and you do not need this file.",
+  "mcpServers": {
+    "atlassian-mcp-server": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://mcp.atlassian.com/v1/sse"]
+    },
+    "ado-mcp-server": {
+      "command": "npx",
+      "args": ["-y", "@azure-devops/mcp", "<your-ado-org>"],
+      "env": { "ADO_PAT": "<your-azure-devops-pat-or-use-az-login>" }
+    },
+    "figma-mcp-server": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "http://127.0.0.1:3845/sse"]
+    }
+  }
+}

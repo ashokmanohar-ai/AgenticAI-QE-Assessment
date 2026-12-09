@@ -1,0 +1,9 @@
+{
+  "name": "agenticai-copilot-provider",
+  "private": true,
+  "version": "4.1.0",
+  "description": "Optional SDK adapter, independently installed on authorised workstation",
+  "dependencies": {
+    "@microsoft/copilot-sdk": "2.0.8-preview.2"
+  }
+}

@@ -1,0 +1,137 @@
+<testsuites id="" name="" tests="7" failures="0" skipped="2" errors="0" time="26.669224999999997">
+<testsuite name="web\inventory\inventory-discovered.spec.ts" timestamp="2026-12-09T11:47:16.260Z" hostname="chrome" tests="7" failures="0" skipped="2" time="11.349" errors="0">
+<testcase name="Inventory Discovered › Find a product by a case-insensitive product ID" classname="web\inventory\inventory-discovered.spec.ts" time="2.371">
+<properties>
+<property name="source-trace-id" value="TC-001">
+</property>
+<property name="graph-scope" value="inventory-assessment:b8edbcbccf069b2d2ff6e2b78901ce5055d6c8f79efb9ec2c3a7c8fd535f6ad0:60b227c976839ec8490f702f79234da342c0c3149b4a819d546460b96912d28f">
+</property>
+<property name="graph-revision" value="b8edbcbccf069b2d2ff6e2b78901ce5055d6c8f79efb9ec2c3a7c8fd535f6ad0">
+</property>
+<property name="graph-fact-ids" value="products-page, api-products, business-product-search, products-table, inventory-seed-fixture">
+</property>
+</properties>
+<system-out>
+<![CDATA[[2026-12-09T11:47:19.168Z] Step 1 — Sign in with the configured inventory account
+[2026-12-09T11:47:19.805Z] Step 2 — Search the catalogue for product ID prd-002
+[2026-12-09T11:47:20.059Z] Step 3 — VERIFY: The matching product is PRD-002 named Monitor
+[2026-12-09T11:47:20.124Z] Step 4 — SQL: Assert displayed stock and price match the SQLite product record
+
+[[ATTACHMENT|web-inventory-inventory-di-b924b-case-insensitive-product-ID-chrome\test-finished-1.png]]
+]]>
+</system-out>
+<system-err>
+<![CDATA[(node:38860) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+]]>
+</system-err>
+</testcase>
+<testcase name="Inventory Discovered › Place a three-unit Laptop order and verify its persisted effects" classname="web\inventory\inventory-discovered.spec.ts">
+<properties>
+<property name="fixme" value="UNFIXABLE: Failed after 2 executor cycles — approved locator fallbacks are not consumed by the current LocatorLoader; see executor report">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="Inventory Discovered › Complete an order for all remaining Laptop stock" classname="web\inventory\inventory-discovered.spec.ts">
+<properties>
+<property name="fixme" value="UNFIXABLE: Failed after 2 executor cycles — approved locator fallbacks are not consumed by the current LocatorLoader; see executor report">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="Inventory Discovered › Reject a fractional order quantity without changing inventory" classname="web\inventory\inventory-discovered.spec.ts" time="2.208">
+<properties>
+<property name="source-trace-id" value="TC-004">
+</property>
+<property name="graph-scope" value="inventory-assessment:b8edbcbccf069b2d2ff6e2b78901ce5055d6c8f79efb9ec2c3a7c8fd535f6ad0:60b227c976839ec8490f702f79234da342c0c3149b4a819d546460b96912d28f">
+</property>
+<property name="graph-revision" value="b8edbcbccf069b2d2ff6e2b78901ce5055d6c8f79efb9ec2c3a7c8fd535f6ad0">
+</property>
+<property name="graph-fact-ids" value="create-order-page, api-orders-post, validation-order-quantity, business-atomic-order, products-table, orders-table">
+</property>
+</properties>
+<system-out>
+<![CDATA[[2026-12-09T11:47:22.682Z] Step 1 — Sign in with the configured inventory account
+[2026-12-09T11:47:23.240Z] Step 2 — SQL: CAPTURE stock and order count before the rejected order
+[2026-12-09T11:47:23.284Z] Step 3 — Try to place an order for 1.5 units of PRD-001
+[2026-12-09T11:47:23.827Z] Step 4 — VERIFY: Quantity must be a positive integer
+[2026-12-09T11:47:23.868Z] Step 5 — SQL: Assert stock and order count are unchanged after rejection
+
+[[ATTACHMENT|web-inventory-inventory-di-bf7ff--without-changing-inventory-chrome\test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Inventory Discovered › Require authentication before showing the product catalogue" classname="web\inventory\inventory-discovered.spec.ts" time="1.251">
+<properties>
+<property name="source-trace-id" value="TC-005">
+</property>
+<property name="graph-scope" value="inventory-assessment:b8edbcbccf069b2d2ff6e2b78901ce5055d6c8f79efb9ec2c3a7c8fd535f6ad0:60b227c976839ec8490f702f79234da342c0c3149b4a819d546460b96912d28f">
+</property>
+<property name="graph-revision" value="b8edbcbccf069b2d2ff6e2b78901ce5055d6c8f79efb9ec2c3a7c8fd535f6ad0">
+</property>
+<property name="graph-fact-ids" value="products-page, api-session, business-auth-required, authentication-flow, products-table, orders-table">
+</property>
+</properties>
+<system-out>
+<![CDATA[[2026-12-09T11:47:24.921Z] Step 1 — PRECONDITION: The user is not signed in
+[2026-12-09T11:47:25.153Z] Step 2 — Open the Products page
+[2026-12-09T11:47:25.226Z] Step 3 — VERIFY: Sign-in form is displayed instead of the product catalogue
+[2026-12-09T11:47:25.314Z] Step 4 — SQL: Assert this visit created no orders
+
+[[ATTACHMENT|web-inventory-inventory-di-c5da6-owing-the-product-catalogue-chrome\test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Inventory Discovered › End the authenticated session when signing out" classname="web\inventory\inventory-discovered.spec.ts" time="1.66">
+<properties>
+<property name="source-trace-id" value="TC-006">
+</property>
+<property name="graph-scope" value="inventory-assessment:b8edbcbccf069b2d2ff6e2b78901ce5055d6c8f79efb9ec2c3a7c8fd535f6ad0:60b227c976839ec8490f702f79234da342c0c3149b4a819d546460b96912d28f">
+</property>
+<property name="graph-revision" value="b8edbcbccf069b2d2ff6e2b78901ce5055d6c8f79efb9ec2c3a7c8fd535f6ad0">
+</property>
+<property name="graph-fact-ids" value="authentication-flow, api-logout, api-session, business-session-lifetime">
+</property>
+</properties>
+<system-out>
+<![CDATA[[2026-12-09T11:47:26.260Z] Step 1 — Sign in with the configured inventory account
+[2026-12-09T11:47:26.745Z] Step 2 — Sign out
+[2026-12-09T11:47:26.966Z] Step 3 — VERIFY: The sign-in form is displayed
+[2026-12-09T11:47:27.031Z] Step 4 — VERIFY: The application session is unauthenticated
+
+[[ATTACHMENT|web-inventory-inventory-di-09ec6-ed-session-when-signing-out-chrome\test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Inventory Discovered › Show newly created orders first in order history" classname="web\inventory\inventory-discovered.spec.ts" time="2.399">
+<properties>
+<property name="source-trace-id" value="TC-007">
+</property>
+<property name="graph-scope" value="inventory-assessment:b8edbcbccf069b2d2ff6e2b78901ce5055d6c8f79efb9ec2c3a7c8fd535f6ad0:60b227c976839ec8490f702f79234da342c0c3149b4a819d546460b96912d28f">
+</property>
+<property name="graph-revision" value="b8edbcbccf069b2d2ff6e2b78901ce5055d6c8f79efb9ec2c3a7c8fd535f6ad0">
+</property>
+<property name="graph-fact-ids" value="order-history-page, order-history-flow, api-orders-get, api-orders-post, business-history-join, business-order-total, business-atomic-order, products-table, orders-table">
+</property>
+</properties>
+<system-out>
+<![CDATA[[2026-12-09T11:47:27.928Z] Step 1 — Sign in with the configured inventory account
+[2026-12-09T11:47:28.374Z] Step 2 — SQL: CAPTURE starting stock for PRD-001 and PRD-002
+[2026-12-09T11:47:28.391Z] Step 3 — Place an order for 1 unit of PRD-001
+[2026-12-09T11:47:28.889Z] Step 4 — CAPTURE the displayed earlier order ID
+[2026-12-09T11:47:28.917Z] Step 5 — Place an order for 2 units of PRD-002
+[2026-12-09T11:47:29.267Z] Step 6 — CAPTURE the displayed latest order ID
+[2026-12-09T11:47:29.292Z] Step 7 — Open order history
+[2026-12-09T11:47:29.392Z] Step 8 — VERIFY: Latest order is first, before the earlier order, with correct products, quantities, and totals
+[2026-12-09T11:47:29.531Z] Step 9 — SQL: Assert both orders using the IDs shown in the interface
+[2026-12-09T11:47:29.538Z] Step 10 — SQL: Assert stock fell by the ordered quantity for both products
+
+[[ATTACHMENT|web-inventory-inventory-di-6a783-ders-first-in-order-history-chrome\test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>

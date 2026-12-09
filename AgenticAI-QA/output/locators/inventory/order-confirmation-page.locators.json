@@ -1,0 +1,38 @@
+{
+  "orderIdValue": {
+    "primary": "#root > main > section > dl > dd:nth-of-type(1)",
+    "fallbacks": ["dl > dd:nth-of-type(1)", "dd:nth-of-type(1)"],
+    "type": "text",
+    "fingerprint": {"tag":"dd","id":null,"testId":null,"text":null,"cssPath":"#root > main > section > dl > dd:nth-of-type(1)"}
+  },
+  "orderConfirmationHeading": {
+    "primary": "role=heading[name='Order confirmation']",
+    "fallbacks": ["h1", "text=Order confirmation"],
+    "type": "text",
+    "fingerprint": {"tag":"h1","id":null,"testId":null,"text":"Order confirmation","cssPath":null}
+  },
+  "confirmedQuantity": {
+    "primary": "#root > main > section > dl > dd:nth-of-type(3)",
+    "fallbacks": ["dl > dd:nth-of-type(3)", "dd:nth-of-type(3)"],
+    "type": "text",
+    "fingerprint": {"tag":"dd","id":null,"testId":null,"text":"3","cssPath":"#root > main > section > dl > dd:nth-of-type(3)"}
+  },
+  "confirmedTotal": {
+    "primary": "#root > main > section > dl > dd:nth-of-type(4)",
+    "fallbacks": ["dl > dd:nth-of-type(4)", "dd:nth-of-type(4)"],
+    "type": "text",
+    "fingerprint": {"tag":"dd","id":null,"testId":null,"text":"£1,500.00","cssPath":"#root > main > section > dl > dd:nth-of-type(4)"}
+  },
+  "remainingStock": {
+    "primary": "#root > main > section > dl > dd:nth-of-type(5)",
+    "fallbacks": ["dl > dd:nth-of-type(5)", "dd:nth-of-type(5)"],
+    "type": "text",
+    "fingerprint": {"tag":"dd","id":null,"testId":null,"text":"7","cssPath":"#root > main > section > dl > dd:nth-of-type(5)"}
+  },
+  "viewOrderHistoryLink": {
+    "primary": "role=link[name='View order history']",
+    "fallbacks": ["text=View order history", "a[href='/orders']"],
+    "type": "link",
+    "fingerprint": {"tag":"a","id":null,"testId":null,"text":"View order history","cssPath":null}
+  }
+}

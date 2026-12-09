@@ -1,0 +1,3 @@
+const {test}=require('node:test'),assert=require('node:assert/strict');
+
+const contract=require('../discovery/public/result-contract.js');test('dashboard summary strips source data and validates totals',()=>{const run={id:'2026-12-08T00-00-00-000Z-aaaaaaaa',started:'2026-12-08T00:00:00Z',suite:'smoke',ids:['TC-001','TC-004'],status:'Passed',summary:{passed:2,failed:0,skipped:0,flaky:0,total:2,durationMs:12},data:{password:'private'}};const s=contract.fromRun(run);assert.equal(s.selected,2);assert.equal(s.summary.passed,2);assert(!JSON.stringify(s).includes('private'));assert.throws(()=>contract.normalize({...s,summary:{...s.summary,failed:1}}));assert.throws(()=>contract.normalize({...s,status:'Running'}));});

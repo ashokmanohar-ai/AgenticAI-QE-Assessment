@@ -1,0 +1,26 @@
+{
+  "usernameInput": {
+    "primary": "role=textbox[name='Username']",
+    "fallbacks": ["label=Username", "input[type='text']"],
+    "type": "input",
+    "fingerprint": {"tag":"input","id":null,"testId":null,"text":null,"cssPath":null}
+  },
+  "passwordInput": {
+    "primary": "role=textbox[name='Password']",
+    "fallbacks": ["label=Password", "input[type='password']"],
+    "type": "input",
+    "fingerprint": {"tag":"input","id":null,"testId":null,"text":null,"cssPath":null}
+  },
+  "signInButton": {
+    "primary": "role=button[name='Sign in']",
+    "fallbacks": ["text=Sign in", "button[type='submit']"],
+    "type": "button",
+    "fingerprint": {"tag":"button","id":null,"testId":null,"text":"Sign in","cssPath":null}
+  },
+  "signInHeading": {
+    "primary": "role=heading[name='Sign in']",
+    "fallbacks": ["h2", "text=Sign in"],
+    "type": "text",
+    "fingerprint": {"tag":"h2","id":null,"testId":null,"text":"Sign in","cssPath":null}
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "agent": "reviewer",
+  "scenario": "inventory-discovered",
+  "type": "web",
+  "folder": "inventory",
+  "startTime": "2026-12-09T11:40:22.757Z",
+  "endTime": "2026-12-09T11:44:12.260Z",
+  "durationMs": 229503,
+  "durationFormatted": "3m 49s",
+  "verdict": "TESTS FAILING",
+  "overallScore": 29,
+  "applicableMaxScore": 40,
+  "dimensionScores": {
+    "1": 2,
+    "2": 5,
+    "3": 5,
+    "4": 3,
+    "5": 4,
+    "6": 3,
+    "7": 5,
+    "8": null,
+    "9": 2
+  },
+  "criticalIssues": 3,
+  "recommendations": 3,
+  "precheckUsed": true,
+  "precheckChecksPerformed": 38,
+  "testExecution": {
+    "status": "FAILING",
+    "passed": 5,
+    "failed": 2,
+    "total": 7,
+    "fixmeAtExecution": 0,
+    "currentSourceTestFixmeGuards": 2
+  },
+  "executorCycles": {
+    "reportHeaders": 2,
+    "metricsExecutions": 2,
+    "maxCycles": 2,
+    "authReruns": 0,
+    "maxAuthReruns": 1,
+    "cycleLimitViolation": false
+  },
+  "sqlEvidence": {
+    "scenarioSqlSteps": 13,
+    "captureQueriesExecuted": 5,
+    "businessAssertionsPlanned": 10,
+    "businessAssertionsPassed": 6,
+    "businessAssertionsUnexecuted": 4,
+    "unexecutedAssertions": [
+      "TC-002 UI-correlated order row",
+      "TC-002 stock delta",
+      "TC-003 UI-correlated order row",
+      "TC-003 zero remaining stock"
+    ],
+    "noWriteNegativeCasesPassed": ["TC-004 unchanged stock and order count", "TC-005 no orders after unauthenticated visit"]
+  },
+  "explorerCrossValidation": {
+    "mcpInteractionsMinimum": 68,
+    "browserTouchingSteps": 28,
+    "interactionRatio": 2.43,
+    "ledgerOccurrences": 28,
+    "claimedVerifiedUiSteps": 28,
+    "snapshotCount": 40,
+    "snapshotRatio": 0.7,
+    "fabricationSignals": []
+  },
+  "observability": {
+    "filesExamined": 52,
+    "parallelSubagents": 0,
+    "contextWindowPercent": "Platform does not expose context window usage",
+    "tokenEstimate": "Platform does not expose token count",
+    "note": "Precheck generated at 2026-12-09T11:40:22.757Z; duration measures the review interval after precheck. Executor status UNKNOWN in precheck was cross-checked against the current executor report and raw Playwright artifacts."
+  },
+  "metricsVersion": "1.0.0"
+}

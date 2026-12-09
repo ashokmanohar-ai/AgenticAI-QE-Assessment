@@ -1,0 +1,19 @@
+{
+  "name": "agenticai-qa-multi-agent",
+  "version": "4.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node discovery/server.cjs --open",
+    "check": "node --test verification/*.test.cjs",
+    "browser:install": "playwright install chromium",
+    "discover": "node discovery/cli.cjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.60.0",
+    "@types/node": "^22.0.0",
+    "typescript": "~5.9.3"
+  }
+}

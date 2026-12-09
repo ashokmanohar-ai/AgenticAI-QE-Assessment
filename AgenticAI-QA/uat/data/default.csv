@@ -1,0 +1,25 @@
+key,value
+products.laptop.id,"PRD-001"
+products.laptop.name,"Laptop"
+products.laptop.seedStock,10
+products.laptop.unitPricePence,50000
+products.monitor.id,"PRD-002"
+products.monitor.name,"Monitor"
+products.monitor.seedStock,15
+products.monitor.unitPricePence,15000
+scenarios.TC-001.searchProductId,"prd-002"
+scenarios.TC-001.expectedProductId,"PRD-002"
+scenarios.TC-001.expectedProductName,"Monitor"
+scenarios.TC-002.productId,"PRD-001"
+scenarios.TC-002.quantity,3
+scenarios.TC-002.expectedTotalPence,150000
+scenarios.TC-003.productId,"PRD-001"
+scenarios.TC-004.productId,"PRD-001"
+scenarios.TC-004.fractionalQuantity,"1.5"
+scenarios.TC-004.expectedValidation,"Quantity must be a positive integer"
+scenarios.TC-005.protectedPath,"/products"
+scenarios.TC-007.firstProductId,"PRD-001"
+scenarios.TC-007.firstQuantity,1
+scenarios.TC-007.secondProductId,"PRD-002"
+scenarios.TC-007.secondQuantity,2
+scenarios.TC-007.secondTotalPence,30000

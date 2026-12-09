@@ -1,0 +1,22 @@
+{
+  "name": "agenticai-inventory-assessment",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.js",
+    "app:install": "npm --prefix applications/react-inventory-lab install",
+    "app:build": "npm --prefix applications/react-inventory-lab run build",
+    "app:start": "npm --prefix applications/react-inventory-lab run start",
+    "graph": "node --env-file-if-exists=.env scripts/knowledge-graph.js",
+    "check:offline": "node --test assessment/offline.test.cjs",
+    "test:reference": "npm --prefix output run test:reference",
+    "test:generated": "npm run graph -- check-approval && npm --prefix output run test:generated",
+    "report": "npm --prefix output run report"
+  },
+  "dependencies": {
+    "neo4j-driver": "^6.0.0"
+  }
+}

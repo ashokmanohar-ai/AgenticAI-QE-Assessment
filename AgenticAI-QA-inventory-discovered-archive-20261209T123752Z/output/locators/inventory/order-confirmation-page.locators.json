@@ -1,0 +1,62 @@
+{
+  "orderConfirmationHeading": {
+    "primary": "role=heading[name='Order confirmation']",
+    "fallbacks": ["h1:has-text('Order confirmation')", "text=Order confirmation"],
+    "type": "text",
+    "fingerprint": {"tag": "h1", "id": null, "testId": null, "text": "Order confirmation", "cssPath": null}
+  },
+  "orderIdValue": {
+    "primary": "dt:has-text('Order ID') + dd",
+    "fallbacks": ["dd:nth-of-type(1)", "xpath=//dt[normalize-space(.)='Order ID']/following-sibling::dd[1]"],
+    "type": "text",
+    "fingerprint": {"tag": "dd", "id": null, "testId": null, "text": "1", "cssPath": null}
+  },
+  "orderQuantityValue": {
+    "primary": "role=definition[name='3']",
+    "fallbacks": ["dt:has-text('Quantity') + dd", "xpath=//dt[normalize-space(.)='Quantity']/following-sibling::dd[1]", "main dl > dd:nth-of-type(3)"],
+    "type": "text",
+    "fingerprint": {"tag": "dd", "id": null, "testId": null, "text": "3", "cssPath": null}
+  },
+  "orderQuantityValueForAvailableStock": {
+    "primary": "role=definition[name='10']",
+    "fallbacks": ["dt:has-text('Quantity') + dd", "xpath=//dt[normalize-space(.)='Quantity']/following-sibling::dd[1]", "main dl > dd:nth-of-type(3)"],
+    "type": "text",
+    "fingerprint": {"tag": "dd", "id": null, "testId": null, "text": "10", "cssPath": null}
+  },
+  "orderTotalValue": {
+    "primary": "role=definition[name='£1,500.00']",
+    "fallbacks": ["dt:has-text('Total') + dd", "xpath=//dt[normalize-space(.)='Total']/following-sibling::dd[1]", "main dl > dd:nth-of-type(4)"],
+    "type": "text",
+    "fingerprint": {"tag": "dd", "id": null, "testId": null, "text": "£1,500.00", "cssPath": null}
+  },
+  "orderTotalValueForAvailableStock": {
+    "primary": "role=definition[name='£5,000.00']",
+    "fallbacks": ["dt:has-text('Total') + dd", "xpath=//dt[normalize-space(.)='Total']/following-sibling::dd[1]", "main dl > dd:nth-of-type(4)"],
+    "type": "text",
+    "fingerprint": {"tag": "dd", "id": null, "testId": null, "text": "£5,000.00", "cssPath": null}
+  },
+  "remainingStockValue": {
+    "primary": "role=definition[name='7']",
+    "fallbacks": ["dt:has-text('Remaining stock') + dd", "dd"],
+    "type": "text",
+    "fingerprint": {"tag": "dd", "id": null, "testId": null, "text": "7", "cssPath": null}
+  },
+  "remainingStockValueAfterFullOrder": {
+    "primary": "role=definition[name='0']",
+    "fallbacks": ["dt:has-text('Remaining stock') + dd", "xpath=//dt[normalize-space(.)='Remaining stock']/following-sibling::dd[1]", "main dl > dd:nth-of-type(5)"],
+    "type": "text",
+    "fingerprint": {"tag": "dd", "id": null, "testId": null, "text": "0", "cssPath": null}
+  },
+  "createOrderLink": {
+    "primary": "role=link[name='Create order']",
+    "fallbacks": ["text=Create order", "a[href='/orders/new']"],
+    "type": "link",
+    "fingerprint": {"tag": "a", "id": null, "testId": null, "text": "Create order", "cssPath": null}
+  },
+  "viewOrderHistoryLink": {
+    "primary": "role=link[name='View order history']",
+    "fallbacks": ["a[href='/orders']", "text=View order history"],
+    "type": "link",
+    "fingerprint": {"tag": "a", "id": null, "testId": null, "text": "View order history", "cssPath": null}
+  }
+}

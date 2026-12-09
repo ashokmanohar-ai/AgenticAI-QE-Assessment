@@ -1,0 +1,32 @@
+{
+  "usernameInput": {
+    "primary": "role=textbox[name='Username']",
+    "fallbacks": ["#username", "input[autocomplete='username']"],
+    "type": "input",
+    "fingerprint": {"tag": "input", "id": null, "testId": null, "text": "Username", "cssPath": null}
+  },
+  "passwordInput": {
+    "primary": "role=textbox[name='Password']",
+    "fallbacks": ["#password", "input[autocomplete='current-password']"],
+    "type": "input",
+    "fingerprint": {"tag": "input", "id": null, "testId": null, "text": "Password", "cssPath": null}
+  },
+  "signInButton": {
+    "primary": "role=button[name='Sign in']",
+    "fallbacks": ["button:has-text('Sign in')", "text=Sign in"],
+    "type": "button",
+    "fingerprint": {"tag": "button", "id": null, "testId": null, "text": "Sign in", "cssPath": null}
+  },
+  "signInHeading": {
+    "primary": "role=heading[name='Sign in']",
+    "fallbacks": ["h2:has-text('Sign in')", "text=Sign in"],
+    "type": "text",
+    "fingerprint": {"tag": "h2", "id": null, "testId": null, "text": "Sign in", "cssPath": null}
+  },
+  "productCatalogueTable": {
+    "primary": "table",
+    "fallbacks": ["main table", "[role='table']"],
+    "type": "structural",
+    "fingerprint": {"tag": "table", "id": null, "testId": null, "text": null, "cssPath": null}
+  }
+}

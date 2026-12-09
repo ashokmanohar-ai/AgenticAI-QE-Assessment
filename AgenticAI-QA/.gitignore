@@ -1,0 +1,22 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.playwright-cli/
+output/discovery/
+output/auth/
+output/test-results/
+output/playwright-report/
+output/reports/
+output/test-data/shared-state.json
+applications/react-inventory-lab/data/
+applications/react-inventory-lab/dist/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# UAT console runtime artifacts
+uat-runs/
+uat-launch.log
+AgenticAI-QA.exe

@@ -1,0 +1,14 @@
+import {defineConfig,devices} from '@playwright/test';
+import path from 'node:path';
+import fs from 'node:fs';
+const envFile=path.join(__dirname,'.env');
+if(fs.existsSync(envFile))process.loadEnvFile(envFile);
+const app=path.resolve(__dirname,'../applications/react-inventory-lab');
+const db=path.join(app,'data/inventory.db');
+if(process.env.DB_PATH && path.resolve(process.env.DB_PATH)!==db)throw Error('Assessment requires bundled lab DB');
+process.env.DB_PATH=db;
+const baseURL=process.env.BASE_URL||'http://127.0.0.1:3000';
+if(baseURL!=='http://127.0.0.1:3000')throw Error('Assessment runtime is restricted to local inventory lab');
+const runDir=process.env.UAT_RUN_DIR;
+const uat=!!runDir;
+export default defineConfig({testDir:'./tests',outputDir:runDir?path.join(runDir,'artifacts'):'./test-results',workers:1,fullyParallel:false,retries:0,timeout:60000,reporter:[['list'],['json',{outputFile:runDir?path.join(runDir,'results.json'):'test-results/results.json'}],['junit',{outputFile:runDir?path.join(runDir,'junit.xml'):'test-results/junit.xml'}],['html',{open:'never',outputFolder:runDir?path.join(runDir,'html'):'playwright-report'}]],use:{baseURL,headless:process.env.UAT_HEADED!=='1',launchOptions:process.env.UAT_BROWSER_EXECUTABLE?{executablePath:process.env.UAT_BROWSER_EXECUTABLE}:{},screenshot:'on',trace:'retain-on-failure',video:process.env.UAT_BROWSER_EXECUTABLE?'off':'retain-on-failure',actionTimeout:15000},projects:[{name:'chrome',use:{...devices['Desktop Chrome'],browserName:'chromium'}}],webServer:{command:uat?`"${process.execPath}" --experimental-strip-types server/server.ts`:'npm run start',cwd:app,url:baseURL+'/health',timeout:180000,reuseExistingServer:!uat&&!process.env.CI,env:{DB_PATH:db,APP_BASE_URL:baseURL}}});

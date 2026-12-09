@@ -1,0 +1,31 @@
+{
+  "agent": "builder",
+  "scenario": "inventory-discovered",
+  "type": "web",
+  "startTime": "2026-12-09T11:18:49Z",
+  "endTime": "2026-12-09T11:25:34Z",
+  "durationMs": 405000,
+  "pagesGenerated": 0,
+  "methodsGenerated": 0,
+  "locatorFilesGenerated": 2,
+  "locatorKeysUsed": 31,
+  "locatorKeysAvailable": 32,
+  "scenarioSteps": 41,
+  "specSteps": 41,
+  "stepCountMatch": true,
+  "fidelity": {
+    "verify": 8,
+    "verifySoft": 0,
+    "capture": 11,
+    "screenshot": 0,
+    "report": 0,
+    "calculate": 0
+  },
+  "rawSelectorsInSpec": 0,
+  "rawSelectorsInPageObjects": 0,
+  "captureGaps": 0,
+  "incrementalMode": true,
+  "contextWindowPercent": "Platform does not expose context window usage",
+  "tokenEstimate": "Platform does not expose token count",
+  "metricsVersion": "2.1.0"
+}

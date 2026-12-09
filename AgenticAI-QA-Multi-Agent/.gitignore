@@ -1,0 +1,7 @@
+node_modules/
+output/discovery-runs/
+*.log
+.env
+.env.*
+!.env.example
+output/agent-runs/

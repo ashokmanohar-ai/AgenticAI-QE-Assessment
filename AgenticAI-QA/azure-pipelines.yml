@@ -1,0 +1,47 @@
+# Deterministic regression only; agentic discovery is run locally and human-approved.
+trigger: none
+pr: none
+parameters:
+- name: suite
+  displayName: Suite (generated requires checked-in approved generated spec)
+  type: string
+  default: generated
+  values: [generated, reference]
+pool:
+  vmImage: ubuntu-latest
+steps:
+- task: NodeTool@0
+  inputs:
+    versionSpec: '22.x'
+- script: |
+    npm --prefix applications/react-inventory-lab install
+    npm --prefix output install
+    npm --prefix applications/react-inventory-lab run build
+    cd output
+    npx playwright install --with-deps chromium
+  displayName: Install application and Playwright
+- script: |
+    npm --prefix output run test:${{ parameters.suite }}
+  displayName: Run selected UI and SQL regression suite
+  env:
+    CI: 'true'
+    BASE_URL: http://127.0.0.1:3000
+    TEST_USERNAME: demo
+    TEST_PASSWORD: demo-password
+- task: PublishTestResults@2
+  condition: succeededOrFailed()
+  inputs:
+    testResultsFormat: JUnit
+    testResultsFiles: output/test-results/junit.xml
+    failTaskOnFailedTests: true
+    failTaskOnMissingResultsFile: true
+- task: PublishPipelineArtifact@1
+  condition: succeededOrFailed()
+  inputs:
+    targetPath: output/playwright-report
+    artifact: playwright-html
+- task: PublishPipelineArtifact@1
+  condition: succeededOrFailed()
+  inputs:
+    targetPath: output/test-results
+    artifact: execution-evidence

@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "2.1.0",
+  "metricsVersion": "2.2.0-cli",
+  "agent": "executor",
+  "scenario": "inventory-discovered",
+  "type": "web",
+  "folder": "inventory",
+  "date": "2026-12-09T11:39:40.3860303Z",
+  "startTime": "2026-12-09T11:34:38.5791244Z",
+  "endTime": "2026-12-09T11:39:40.3860303Z",
+  "durationMs": 301807,
+  "durationFormatted": "5m 2s",
+  "outcome": "FAILING",
+  "stopOnUserSide": false,
+  "testExecutionCount": 2,
+  "maxCyclesFromConfig": 2,
+  "cycleLabels": [
+    1,
+    2
+  ],
+  "authReRunCount": 0,
+  "maxAuthReRuns": 1,
+  "preFlightEnabled": true,
+  "preFlightResult": "PASS",
+  "preFlightFixes": 0,
+  "runtimeFixes": 0,
+  "totalFixes": 0,
+  "escalatedIssues": 0,
+  "potentialBugs": 0,
+  "unfixableIssues": 0,
+  "helperIssues": 0,
+  "passedFirstRun": false,
+  "testResults": {
+    "total": 7,
+    "passed": 5,
+    "failed": 2,
+    "flaky": 0,
+    "skipped": 0,
+    "fixme": 0
+  },
+  "testDurationMs": 72758,
+  "stepCountVerification": {
+    "scenarioSteps": 41,
+    "specSteps": 41,
+    "match": true
+  },
+  "appContextUpdated": false,
+  "sameRootCauseDetections": 0,
+  "fixes": [],
+  "source": "executor-report-gen.js (deterministic)",
+  "observabilityNote": "testResults/testDurationMs from Playwright results.json (authoritative). Counts (cycles/auth/fixes/escalations) computed from LLM-emitted ### Cycle / AUTH_RERUN / FIX markers + spec test.fixme() — script COUNTS, never fabricates. passedFirstRun derived from cycle count + final results (single-scenario equivalent of first-run quality). durationMs (agent wall-clock) is null unless --start/--end supplied."
+}

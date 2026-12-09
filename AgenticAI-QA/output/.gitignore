@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.qa
+.env.stg
+test-results/
+playwright-report/
+blob-report/
+screenshots/
+allure-results/
+allure-report/
+.playwright-cli/

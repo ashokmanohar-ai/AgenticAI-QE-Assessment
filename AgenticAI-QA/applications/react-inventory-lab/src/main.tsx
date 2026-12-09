@@ -1,0 +1,46 @@
+import { useEffect, useState, type FormEvent, type MouseEvent } from 'react';
+import { createRoot } from 'react-dom/client';
+import './styles.css';
+
+type Product = { id: string; name: string; stock: number; price_pence: number };
+type Order = { id: number; product_id: string; product_name: string; quantity: number; total_pence: number; created_at: string; remaining_stock?: number };
+const money = (pence: number) => new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).format(pence/100);
+const errorMessage = (e: unknown) => e instanceof Error ? e.message : 'Something went wrong';
+async function api<T>(path: string, data?: object): Promise<T> {
+  const res = await fetch(path, data === undefined ? {cache:'no-store'} : {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+  const result = await res.json();
+  if (!res.ok) throw new Error(result.error || `Request failed (${res.status})`);
+  return result as T;
+}
+function Login() {
+  const [username,setUsername]=useState(''), [password,setPassword]=useState(''), [error,setError]=useState(''), [busy,setBusy]=useState(false);
+  async function submit(e: FormEvent) { e.preventDefault(); setBusy(true); setError(''); try { await api('/api/login',{username,password}); location.assign('/products'); } catch(e) { setError(errorMessage(e)); } finally {setBusy(false);} }
+  return <main className="login-layout"><section className="login-intro"><p className="eyebrow">Inventory Lab</p><h1>Manage stock with confidence.</h1><p>Track products and orders in one simple workspace.</p><span className="tag">Local demo environment</span></section><section className="panel login-panel"><p className="eyebrow">Welcome back</p><h2>Sign in</h2><form onSubmit={submit}><label htmlFor="username">Username</label><input id="username" autoComplete="username" value={username} onChange={e=>setUsername(e.target.value)} required/><label htmlFor="password">Password</label><input id="password" type="password" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} required/>{error&&<p role="alert" className="alert">{error}</p>}<button disabled={busy} className="primary full">{busy?'Signing in…':'Sign in'}</button></form><p className="hint">Use your demo account to continue.</p></section></main>;
+}
+function Products() {
+  const [query,setQuery]=useState(''), [rows,setRows]=useState<Product[]>([]), [error,setError]=useState(''), [loading,setLoading]=useState(true);
+  async function load(q: string) {setLoading(true);setError('');try {setRows(await api<Product[]>('/api/products?q='+encodeURIComponent(q)));}catch(e){setError(errorMessage(e));}finally{setLoading(false);}}
+  useEffect(()=>{void load('');},[]);
+  return <main className="workspace"><div className="page-title"><div><p className="eyebrow">Catalogue</p><h1>Products</h1><p>Find products and check current inventory.</p></div><a className="primary" href="/orders/new">New order</a></div><div className="stats"><div className="stat"><span>Matching products</span><strong>{rows.length}</strong></div><div className="stat"><span>Available units</span><strong>{rows.reduce((n,p)=>n+p.stock,0)}</strong></div><div className="stat"><span>Out of stock</span><strong>{rows.filter(p=>p.stock===0).length}</strong></div></div><section className="panel"><form className="search" onSubmit={e=>{e.preventDefault();void load(query);}}><div><label htmlFor="search">Search products</label><input id="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Name or product ID"/></div><button className="primary" disabled={loading}>Search</button></form>{error&&<p role="alert" className="alert">{error}</p>}{loading?<p role="status">Loading products…</p>:<div className="table-wrap"><table><thead><tr><th>Product ID</th><th>Name</th><th>Price</th><th>Stock</th><th>Availability</th></tr></thead><tbody>{rows.map(p=><tr key={p.id}><td className="mono">{p.id}</td><td className="strong">{p.name}</td><td>{money(p.price_pence)}</td><td>{p.stock}</td><td><span className={p.stock?'pill good':'pill empty'}>{p.stock?'In stock':'Out of stock'}</span></td></tr>)}</tbody></table>{!rows.length&&!error&&<p className="empty-state">No products found</p>}</div>}</section></main>;
+}
+function CreateOrder() {
+  const [products,setProducts]=useState<Product[]>([]), [productId,setProductId]=useState(''), [quantity,setQuantity]=useState('1'), [error,setError]=useState(''), [busy,setBusy]=useState(false), [order,setOrder]=useState<Order|null>(null);
+  useEffect(()=>{api<Product[]>('/api/products').then(items=>{setProducts(items);setProductId(items[0]?.id||'');}).catch(e=>setError(errorMessage(e)));},[]);
+  const product=products.find(p=>p.id===productId);
+  async function submit(e:FormEvent){e.preventDefault();setBusy(true);setError('');try{setOrder(await api<Order>('/api/orders',{productId,quantity:Number(quantity)}));}catch(e){setError(errorMessage(e));}finally{setBusy(false);}}
+  if(order)return <main className="workspace"><p className="eyebrow">Orders</p><h1>Order confirmation</h1><section className="panel confirmation"><p role="status" className="success">Order created successfully</p><dl><dt>Order ID</dt><dd>{order.id}</dd><dt>Product</dt><dd>{order.product_name} ({order.product_id})</dd><dt>Quantity</dt><dd>{order.quantity}</dd><dt>Total</dt><dd>{money(order.total_pence)}</dd><dt>Remaining stock</dt><dd>{order.remaining_stock}</dd></dl><a className="primary" href="/orders">View order history</a></section></main>;
+  return <main className="workspace"><div className="page-title"><div><p className="eyebrow">Orders</p><h1>Create order</h1><p>Choose a product and enter the quantity.</p></div></div><div className="order-layout"><section className="panel"><form onSubmit={submit} noValidate><label htmlFor="product">Product</label><select id="product" value={productId} onChange={e=>setProductId(e.target.value)}>{products.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select><label htmlFor="quantity">Quantity</label><input id="quantity" type="number" value={quantity} onChange={e=>setQuantity(e.target.value)} required/>{error&&<p role="alert" className="alert">{error}</p>}<button className="primary full" disabled={busy||!product}>{busy?'Placing order…':'Place order'}</button></form></section><aside className="panel summary"><p className="eyebrow">Order summary</p><h2>{product?.name||'Select product'}</h2><dl><dt>Product ID</dt><dd>{product?.id||'—'}</dd><dt>Available stock</dt><dd>{product?.stock??'—'}</dd><dt>Unit price</dt><dd>{product?money(product.price_pence):'—'}</dd></dl><div className="total"><span>Estimated total</span><strong>{product&&Number.isSafeInteger(Number(quantity))&&Number(quantity)>0?money(product.price_pence*Number(quantity)):'—'}</strong></div></aside></div></main>;
+}
+function History() {
+  const [orders,setOrders]=useState<Order[]>([]), [loading,setLoading]=useState(true), [error,setError]=useState('');
+  useEffect(()=>{api<Order[]>('/api/orders').then(setOrders).catch(e=>setError(errorMessage(e))).finally(()=>setLoading(false));},[]);
+  return <main className="workspace"><div className="page-title"><div><p className="eyebrow">Orders</p><h1>Order history</h1><p>Review completed transactions.</p></div><a className="primary" href="/orders/new">New order</a></div><section className="panel">{error&&<p role="alert" className="alert">{error}</p>}{loading?<p role="status">Loading orders…</p>:<div className="table-wrap"><table><thead><tr><th>Order ID</th><th>Product</th><th>Product ID</th><th>Quantity</th><th>Total</th></tr></thead><tbody>{orders.map(o=><tr key={o.id}><td>{o.id}</td><td className="strong">{o.product_name}</td><td className="mono">{o.product_id}</td><td>{o.quantity}</td><td>{money(o.total_pence)}</td></tr>)}</tbody></table>{!orders.length&&!error&&<p className="empty-state">No orders yet</p>}</div>}</section></main>;
+}
+function App(){
+  const [auth,setAuth]=useState<boolean|null>(null), [error,setError]=useState('');
+  useEffect(()=>{api<{authenticated:boolean}>('/api/session').then(s=>setAuth(s.authenticated)).catch(e=>setError(errorMessage(e)));},[]);
+  async function logout(e:MouseEvent<HTMLAnchorElement>){e.preventDefault();try{await api('/api/logout',{});location.assign('/');}catch(e){setError(errorMessage(e));}}
+  const path=location.pathname;
+  return <><header><a className="brand" href={auth?'/products':'/'}><span className="brand-mark" aria-hidden="true">IL</span>Inventory Lab</a>{auth&&<nav aria-label="Main navigation"><a href="/products" aria-current={path==='/products'?'page':undefined}>Products</a><a href="/orders/new" aria-current={path==='/orders/new'?'page':undefined}>Create order</a><a href="/orders" aria-current={path==='/orders'?'page':undefined}>Order history</a><a href="/logout" onClick={logout}>Sign out</a></nav>}</header>{error?<main className="workspace"><p role="alert" className="alert">{error}</p></main>:auth===null?<main className="workspace"><p role="status">Loading…</p></main>:!auth?<Login/>:path==='/orders/new'?<CreateOrder/>:path==='/orders'?<History/>:<Products/>}<footer>Inventory Lab · Synthetic demonstration environment</footer></>;
+}
+createRoot(document.getElementById('root')!).render(<App/>);

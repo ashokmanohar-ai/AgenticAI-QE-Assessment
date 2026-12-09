@@ -1,0 +1,16 @@
+{
+  "agent": "enricher",
+  "scenario": "inventory-discovered",
+  "type": "web",
+  "startTime": "2026-12-09T10:08:28Z",
+  "endTime": "2026-12-09T10:10:28Z",
+  "durationMs": 120000,
+  "inputType": "gherkin",
+  "clarificationRounds": 0,
+  "confidenceScore": 0.9,
+  "stepsProduced": 42,
+  "assumptionCount": 1,
+  "contextWindowPercent": "Platform does not expose context window usage",
+  "tokenEstimate": "Platform does not expose token count",
+  "metricsVersion": "2.1.0"
+}

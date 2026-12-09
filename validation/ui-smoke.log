@@ -1,0 +1,7 @@
+page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:<local-port>/<session>/
+Call log:
+  - navigating to "http://127.0.0.1:<local-port>/<session>/", waiting until "load"
+
+    at <validation-workspace>/ui-smoke.cjs:9:385 {
+  name: 'Error'
+}
